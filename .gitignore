@@ -41,3 +41,7 @@ desktop.ini
 
 # Du lieu sinh ra tu gen_data.py (bai 02)
 sensor_log.csv
+
+# Viec rieng, khong day len repo public
+# (paper chua dang, du lieu cong ty, ghi chu ca nhan)
+private/
