@@ -1,4 +1,4 @@
-# CHẶNG 4 — Nền tảng sâu và FPGA
+# CHẶNG 4 — Nền tảng sâu, FPGA và Scientific ML
 
 > **Ghi lại dự định, không phải cam kết.**
 > Chặng 1: [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md) · Chặng 2: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) · Chặng 3: [CHANG-3-BAN-DO.md](CHANG-3-BAN-DO.md)
@@ -91,6 +91,52 @@ Nên FPGA chỉ đáng khi bạn đã xác định **một bài toán cụ thể
 
 ---
 
+# Scientific ML — nhánh thứ hai của Chặng 4 (bổ sung ngày 2026-12-15)
+
+*Đem ML/DL vào thế giới vật lý có phương trình: cơ khí, nhiệt, lưu chất, rung động. Đây là giao điểm giữa khối F (ML từ gốc), khối H (lý thuyết điều khiển) và nền sản xuất của bạn.*
+
+## Vì sao hợp với bạn
+
+ML thường học thuần từ dữ liệu. Nhà máy thì **thiếu dữ liệu nhưng thừa vật lý**: ít mẫu hỏng hóc, nhưng biết rõ phương trình truyền nhiệt, dao động, ứng suất. Scientific ML nhét vật lý vào model để học được từ ít dữ liệu hơn, và không đưa ra kết quả trái định luật.
+
+| Ứng dụng trong nhà máy | Mô tả |
+|---|---|
+| **Mô hình thay thế (surrogate)** | Thay một lần mô phỏng FEM/CFD mất hàng giờ bằng một model chạy trong mili-giây — đủ nhanh để chạy trên edge |
+| **Bản sao số (digital twin)** | Model của máy chạy song song với máy thật, cập nhật theo dữ liệu cảm biến |
+| **Bảo trì dự đoán dựa trên vật lý** | Dự đoán mòn, nứt, quá nhiệt từ rung động và nhiệt độ — ít báo động giả hơn model thuần dữ liệu |
+| **Nhận dạng hệ thống** | Học phương trình động lực của máy từ dữ liệu đo — nối thẳng vào khối H |
+
+## Điều kiện tiên quyết — hiện chưa có ở đâu trong lộ trình
+
+| Cần | Nội dung | Thời lượng |
+|---|---|---|
+| **Phương trình vi phân** | ODE bậc 1–2, hệ ODE, PDE cơ bản (truyền nhiệt, sóng, khuếch tán) · điều kiện biên và điều kiện đầu | ~3–4 tuần |
+| **Phương pháp số** | Euler, Runge–Kutta · sai phân hữu hạn · ý tưởng phần tử hữu hạn (FEM) · ổn định số và vì sao bước thời gian quá lớn làm mô phỏng nổ | ~3–4 tuần |
+
+Khối H của Chặng 2 đã cho bản tối thiểu (ODE của động cơ và hệ nhiệt). Phần trên là bản đủ cho SciML.
+
+## Lộ trình học
+
+| Giai đoạn | Nội dung |
+|---|---|
+| 1. Nền | Phương trình vi phân + phương pháp số (bảng trên) · tự code giải truyền nhiệt 1D bằng sai phân hữu hạn |
+| 2. PINN | Physics-Informed Neural Networks — đưa phương trình vào hàm mất mát · **tự code bằng PyTorch** trên bài truyền nhiệt 1D, so với lời giải số ở giai đoạn 1 |
+| 3. Neural ODE | Mạng nơ-ron làm vế phải của ODE · học động lực của động cơ từ dữ liệu đo ở khối H |
+| 4. Học toán tử | **FNO** (Fourier Neural Operator) và **DeepONet** — học cả họ nghiệm thay vì một nghiệm · đây là chỗ mô hình thay thế thật sự dùng được |
+| 5. Bài toán thật | Một mô hình thay thế hoặc bản sao số cho **một máy cụ thể** trong giàn thử nghiệm của khối P |
+
+Ước lượng: **~6–9 tháng** tới giai đoạn 5 ở mức làm được.
+
+## Cảnh báo trung thực
+
+- **Đây là hướng nghiên cứu, cùng hạng với T (TinyML) và V (3D vision).** Theo chính mục 4 của Chặng 3: sau Chặng 3 phải **thu hẹp** về **một** hướng để đào tới bậc "tạo ra". SciML là **ứng viên thứ ba** để chọn, không phải thứ thứ ba phải làm.
+- **PINN không phải phép màu.** Trên nhiều bài toán, bộ giải số cổ điển vẫn nhanh và chính xác hơn. Phải đo, đừng tin quảng cáo của paper.
+- Thị trường việc làm SciML ở Việt Nam gần như chưa có; ở Nhật, Hàn, châu Âu thì nằm trong R&D của hãng chế tạo lớn. Đi hướng này gần như chắc chắn là đường **R&D hoặc PhD**.
+
+Cũng như FPGA: chỉ đáng khi có **một bài toán cụ thể** — một máy, một hiện tượng vật lý — mà mô phỏng cổ điển quá chậm hoặc model thuần dữ liệu thiếu dữ liệu. Chưa có bài toán đó thì hoãn.
+
+---
+
 # Chiều sâu học thuật — nếu đi đường PhD
 
 Chặng 4 cũng là chỗ đặt phần toán và lý thuyết mà đường nghiên cứu đòi hỏi:
@@ -112,9 +158,11 @@ Dòng cuối đáng nhấn: khối T của Chặng 3 **là ứng dụng** của 
 | | Nội dung | Thời lượng |
 |---|---|---|
 | **Đã chuyển sớm** | Mạch điện → khối C (Chặng 2) · Kiến trúc + hợp ngữ → trước khối A · Toán → trước F và V | nằm trong Chặng 2–3 |
-| **Chặng 4 thật** | FPGA (6–8 tháng) + chiều sâu học thuật (song song, liên tục) | ~8–12 tháng |
+| **Chặng 4 thật** | **Một trong hai**: FPGA (6–8 tháng) hoặc Scientific ML (6–9 tháng) · + chiều sâu học thuật (song song, liên tục) | ~8–12 tháng |
 
-Cộng dồn từ hôm nay: **~40 tháng**, tức hơn ba năm.
+Cộng dồn từ hôm nay: **~43 tháng**, tức hơn ba năm rưỡi (tính lại ngày 2026-12-15).
+
+**FPGA và Scientific ML là hai nhánh, chọn theo bài toán, không làm cả hai.** Bài toán cần tốc độ và độ trễ đoán trước được → FPGA. Bài toán cần mô phỏng vật lý nhanh hoặc học từ ít dữ liệu → SciML.
 
 > Ở quy mô đó, "kế hoạch" không còn là thứ thực thi tuần tự. Nó là **la bàn cho các quyết định rẽ nhánh**. Rất có thể tới Chặng 3 bạn đã vào một lab, hoặc một công ty trả tiền cho bạn học đúng vài khối trong đây — và lúc đó cắt bớt là **thắng**, không phải bỏ dở.
 

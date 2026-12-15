@@ -139,16 +139,27 @@ Sự thật: dự án cá nhân **không tự đẻ ra** các case khó nhất c
 >
 > Nhưng chỉnh lại một nửa: *"JD rời rạc"* là lý do để **CHỌN LỌC**, không phải để phủ hết. Phủ hết chính là cái bẫy "học cho đủ bộ". Phủ đầu những thứ **lặp lại ở gần như mọi JD**, bỏ phần đuôi tản mát.
 >
-> **Bản đồ đầy đủ: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)** — 7 khối A–G, có thứ tự ưu tiên, lý do, chi phí. Nó là **bản đồ, chưa phải danh sách bài**: khi tới nơi chọn 2–3 khối, không làm hết. Cả gói ≈ 8–9 tháng.
+> **Bản đồ đầy đủ: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)** — 8 khối A–H, có thứ tự ưu tiên, lý do, chi phí. Nó là **bản đồ, chưa phải danh sách bài**: khi tới nơi chọn vài khối, không làm hết. Cả gói ≈ 10–11 tháng.
 >
 > **Vẫn giữ nguyên tinh thần cũ:** mở file đó khi **sắp xong Chặng 1**, không phải trước đó. Bạn-lúc-đó — đã phỏng vấn vài chỗ, có thể đã nhận job freelance — chọn giỏi hơn bạn-lúc-này.
 
-Thứ tự đề xuất: **C (gỡ lỗi phần cứng) → F (machine learning từ gốc) → A (STM32 bare-metal) → B (Embedded Linux thật) → E (cloud) → D (phía OT thật)**, cộng **G** là ba nhánh rẽ theo ngành.
+Thứ tự đề xuất: **C (gỡ lỗi phần cứng) → F (machine learning từ gốc) → H (lý thuyết điều khiển) → A (STM32 bare-metal) → B (Embedded Linux thật) → E (cloud) → D (phía OT thật)**, cộng **G** là ba nhánh rẽ theo ngành.
 
 - **STM32 (khối A):** lấp lỗ hổng bare-metal. Học tới mức *hiểu và điều khiển được thiết bị*, đừng đuổi độ sâu vô tận. **Khi mua, chọn board có FDCAN** (họ G4, ví dụ Nucleo-G474RE ~$20–25) — đừng mua F7 Discovery (đắt gấp 3–4 lần, chỉ có bxCAN cổ điển, chân bị LCD/SDRAM chiếm, M7 có cache gây thêm hố DMA).
 - **C#:** xem mục dưới — điều khoản này đã đổi.
 - **Cloud (khối E):** **E0 cloud nền tảng trước, E1 AWS IoT sau.** Lao thẳng vào AWS IoT khi chưa hiểu cloud vận hành thế nào thì thành gõ theo tutorial rồi quên sạch.
-- **PLC (khối D):** **khoan mua.** Dùng ESP32 sẵn có + Modbus simulator để luyện cầu nối. Nếu học thì học **đọc hiểu ladder + một sản phẩm SCADA** — chọn **Ignition** (bản dùng thử đầy đủ chức năng) thay vì WinCC (license đắt). Chỉ để biết-đọc-hiểu — không để thành dân automation (lệch tạng + dính việc điện/hiện trường).
+- **PLC (khối D):** **khoan mua** phần cứng PLC ở Chặng 2 — dùng **CODESYS** (PLC mềm miễn phí, chạy trên chính con Pi) + ESP32 + Modbus simulator. Học **ladder và Structured Text + một sản phẩm SCADA** — chọn **Ignition** (bản dùng thử đầy đủ chức năng) thay vì WinCC (license đắt).
+
+> ### Sửa ngày 2026-12-15 — từ "chỉ đọc hiểu" sang "hiểu và tích hợp được"
+>
+> Bản cũ ghi: *"Chỉ để biết-đọc-hiểu — không để thành dân automation."* Bạn quyết định **mở rộng ngành nghề** sang phía tự động hoá, nên điều khoản đổi thành:
+>
+> | | Quyết định |
+> |---|---|
+> | **Hiểu và tích hợp tự động hoá** — PLC (ladder + Structured Text), SCADA, ISA-95, lý thuyết điều khiển (PID), robot ở mức tích hợp | ✅ **NHẬN.** Chặng 2 khối D (mở rộng) + khối H (mới) · Chặng 3 khối V (phần robot) |
+> | **Thành kỹ sư lập trình PLC thuần / làm tủ điện, đi dây, hiện trường** | ❌ **Vẫn LOẠI.** Lý do cũ còn nguyên: lệch tạng, và kéo bạn ra khỏi giao điểm phần mềm + AI |
+>
+> Căn cước ở mục 0 **không đổi**: bạn vẫn là người bắc cầu IT↔OT. Cái đổi là cây cầu dài thêm về phía OT — bạn nói được tiếng của dân tự động hoá **đủ để thiết kế cùng họ**, không phải để thay họ.
 
 ---
 

@@ -15,20 +15,21 @@ Cái đúng là: phủ đầu những thứ **lặp lại ở gần như mọi J
 
 **Và một cảnh báo thật:** sau 5 tháng của Chặng 1, bạn sẽ là người khác — đã đi phỏng vấn vài chỗ, có thể đã nhận một job freelance, và biết thị trường trả tiền cho cái gì rõ hơn bất kỳ lần dò nào hôm nay. **Bạn-lúc-đó chọn giỏi hơn bạn-lúc-này.** Khi tới nơi, chọn 2–3 khối, đừng làm hết.
 
-Cả gói bảy khối ≈ **8–9 tháng**. Đó là con số thật, không phải hù.
+Cả gói tám khối ≈ **10–11 tháng** (đã tính F8, khối D mở rộng và khối H mới — bổ sung ngày 2026-12-15). Đó là con số thật, không phải hù.
 
 ---
 
-## Bảy khối, xếp theo độ đòn bẩy
+## Tám khối, xếp theo độ đòn bẩy
 
 | Khối | Nội dung | Bịt lỗ hổng nào | Thời lượng |
 |---|---|---|---|
 | **C** | **Gỡ lỗi phần cứng**: logic analyzer (~500k–1tr), oscilloscope cơ bản, đọc schematic — **kèm mạch điện tối thiểu**, xem mục dưới | Uy tín phần cứng. **Rẻ nhất, hiệu quả/chi phí cao nhất** | ~2 + 1 tuần |
-| **F** | **Machine learning từ gốc** (chi tiết bên dưới) | "Chỉ biết dùng model có sẵn" | ~11 tuần |
+| **F** | **Machine learning từ gốc** + **dữ liệu và gán nhãn** (chi tiết bên dưới) | "Chỉ biết dùng model có sẵn" · "chưa từng tự làm dataset" | ~13 tuần |
 | **A** | **STM32 bare-metal**: thanh ghi, ngắt, DMA, timer, debug ST-Link, RTOS sâu — **đi sau kiến trúc máy tính + hợp ngữ**, xem mục dưới | Lỗ **"nhúng thuần"** — hiện bạn trượt JD đòi bare-metal | ~2 + 6 tuần |
 | **B** | **Embedded Linux thật**: Yocto/Buildroot, device tree, u-boot, tự dựng image | Lỗ **"Embedded Linux Engineer"** — ranh giới giữa "biết dùng Pi" và "kỹ sư Linux nhúng" | ~5 tuần |
 | **E** | **E0 Cloud nền tảng** → **E1 AWS IoT Core** | Xuất hiện dày trong JD IoT | ~2 + 3 tuần |
-| **D** | **Phía OT thật**: PLC đọc hiểu (ladder cơ bản), một sản phẩm SCADA — **Ignition** (bản dùng thử đầy đủ chức năng, không tốn license như WinCC) | Uy tín với dân tự động hoá | ~4 tuần |
+| **D** | **Phía OT thật** (mở rộng 2026-12-15, chi tiết bên dưới): PLC qua **CODESYS** trên Pi — ladder **và Structured Text** · SCADA **Ignition** (bản dùng thử đầy đủ chức năng, không tốn license như WinCC) · ISA-95, PackML, quản lý cảnh báo, historian | Uy tín với dân tự động hoá · nói được tiếng của họ khi tích hợp | ~6 tuần |
+| **H** | **Lý thuyết điều khiển** (mới 2026-12-15, chi tiết bên dưới): mô hình hoá, hàm truyền, **PID**, ổn định, điều khiển rời rạc trên vi điều khiển | Lỗ **"không có chữ PID nào trong cả lộ trình"** · nền cho robot (Chặng 3) và Scientific ML (Chặng 4) | ~4 tuần |
 | **G** | **Ba nhánh rẽ theo ngành** (chi tiết bên dưới) | Tuỳ ngành | tuỳ |
 
 ## Nền tảng chuyển sớm từ Chặng 4 xuống — đọc trước khi lên lịch
@@ -47,11 +48,12 @@ Ba mảnh phải chèn vào Chặng 2:
 
 Chặng 2 vì vậy dài thêm khoảng **3 tuần** so với ước lượng ban đầu.
 
-## Thứ tự đề xuất: `C → F → A → B → E → D`
+## Thứ tự đề xuất: `C → F → H → A → B → E → D`
 
 - **C đầu tiên** vì rẻ nhất mà đổi nhiều nhất — cầm được logic analyzer là đổi hẳn cách gỡ lỗi I2C/Modbus, và dùng ngược lại được cho Chặng 1.
 - **F thứ hai** vì nó chữa đúng chỗ bạn thấy mù mờ nhất, **chỉ cần laptop** (làm được cả khi không có thiết bị trong tay), và nâng luôn giá trị của Khối 3 ở Chặng 1.
 - *Ban đầu tôi xếp F cuối cùng vì nghĩ nó "ít cộng dồn". Bạn phản biện đúng: cái cần chữa không phải thiếu kiến thức AI, mà là **cảm giác mù mờ**.*
+- **H ngay sau F** vì dùng lại đúng phần toán vừa học ở F1 (đạo hàm), và thực hành trên ESP32 đã có sẵn — không cần mua gì thêm ngoài một động cơ DC có encoder.
 
 ---
 
@@ -81,8 +83,9 @@ E0 **không** học riêng cho AWS — học khái niệm, vì Azure/GCP đổi 
 | **F5** | **MLP:** tự code mạng 2 lớp bằng NumPy thuần · **lan truyền ngược tính tay trên giấy cho mạng 2-2-1** | ~2 tuần |
 | **F6** | **CNN:** **tích chập một cửa sổ tính tay** · công thức kích thước đầu ra `(W − K + 2P)/S + 1` · **đếm tham số từng lớp** · trường tiếp nhận · pooling · ước lượng FLOPs | ~2 tuần |
 | **F7** | **MobileNet:** **tự tính tỉ lệ giảm tham số và FLOPs của depthwise separable conv so với conv thường** | ~1 tuần |
+| **F8** | **Dữ liệu và gán nhãn — mức làm được việc:** tự chụp 150–300 ảnh cho bài toán đã chọn ở bài 41 · dựng **Label Studio hoặc CVAT trong Docker** · gán **box** (detection) và **mask** (segmentation) · viết **hướng dẫn gán nhãn một trang**, một tuần sau tự gán lại 30 ảnh để đo độ nhất quán của chính mình · chia train/val/test **theo lô hoặc ngày chụp, không theo từng ảnh** · **fine-tune YOLO detect và YOLO-seg** · so với model gốc trên cùng tập test | ~2 tuần |
 
-**Ba ghi chú quan trọng:**
+**Ghi chú quan trọng:**
 
 **F1 là nền của cả khối.** Gradient descent là động cơ nằm dưới linear regression, logistic regression **và** MLP. Tính tay nó một lần là gỡ mù mờ cho cả ba.
 
@@ -93,6 +96,50 @@ E0 **không** học riêng cho AWS — học khái niệm, vì Azure/GCP đổi 
 **F5 là bài gỡ mù mờ mạnh nhất cả khối.** Làm được lan truyền ngược bằng tay thì deep learning hết huyền bí vĩnh viễn.
 
 **F7 khép vòng về Chặng 1.** Tỉ lệ giảm tham số của depthwise separable conv chính là **lý do MobileNet tồn tại**. Sau bài này bạn giải thích được vì sao model chạy nổi trên Pi, và INT8 thật ra đang đổi cái gì.
+
+**F8 là phía dữ liệu — thứ F1–F7 không đụng tới.** F1–F7 dạy hiểu model từ gốc; F8 dạy model lấy dữ liệu ở đâu ra. Bổ sung ngày 2026-12-15, vì cả bốn chặng trước đó không có bài nào về gán nhãn, mask hay fine-tune:
+- **Vì sao cần:** YOLO train sẵn chỉ biết khoảng 80 loại vật thông dụng — nó không biết "chai thiếu nắp". Phần lớn bài toán trong danh sách của bài 41 không giải được nếu chưa tự gán nhãn và fine-tune. Ngoài đời, vision nhà máy tốn công nhất ở dữ liệu, không phải ở model.
+- **Box hay mask:** box đủ khi chỉ cần biết *có hay không, ở đâu*. Mask cần khi phải biết *hình dạng hoặc diện tích* — vết xước dài bao nhiêu, nhãn dán lệch bao nhiêu. Mask tốn công gán gấp nhiều lần box, nên chỉ dùng khi bài toán đòi.
+- **Chất lượng nhãn là trần của model.** Nhãn không nhất quán thì model tốt mấy cũng không vượt qua được. Phép tự gán lại 30 ảnh sau một tuần cho bạn con số thật về độ nhất quán của chính mình.
+- **Chia tập theo lô, không theo ảnh:** cùng một sản phẩm chụp nhiều góc mà rơi vào cả train lẫn test thì điểm số đẹp giả — đây là rò rỉ dữ liệu, nối thẳng với F3.
+- **Mức độ:** dùng thành thạo công cụ, hiểu chất lượng nhãn. **Không đụng:** tự viết công cụ gán nhãn, active learning, quy trình nhiều người gán. Công cụ gán tự động (kiểu SAM) chỉ thử cho biết, không phụ thuộc.
+- **Xong khi:** nói được model fine-tune sai ở **loại ảnh nào** và vì sao, trên tập test chia theo lô; và giải thích được bài toán của mình cần box hay mask, bằng lý do chứ không bằng cảm giác.
+
+F8 cũng là đầu vào cho Chặng 3: khối T (TinyML) và khối V (3D vision) đều cần dataset tự làm từ bài toán thật.
+
+---
+
+# Khối D — Phía OT thật (mở rộng ngày 2026-12-15)
+
+*Bản cũ chỉ có "đọc hiểu ladder + Ignition". Mở rộng vì bạn chốt **mở rộng ngành nghề sang tự động hoá** — xem điều khoản sửa ở la bàn mục 7. Ranh giới vẫn giữ: hiểu và tích hợp, không làm tủ điện và hiện trường.*
+
+| | Nội dung | Thời lượng |
+|---|---|---|
+| **D1** | **CODESYS trên Pi** — PLC mềm miễn phí, đúng chuẩn IEC 61131-3. **Scan cycle** và vì sao nó khác vòng lặp phần mềm thường · **ladder** (contact, coil, timer, counter, latch) | ~1.5 tuần |
+| **D2** | **Structured Text** — ngôn ngữ PLC gần lập trình nhất, đúng thế mạnh của bạn. Viết lại logic D1 bằng ST, so hai cách · máy trạng thái **PackML** cho một máy đóng gói giả lập | ~1.5 tuần |
+| **D3** | **SCADA Ignition:** tag, màn hình, **quản lý cảnh báo** (ưu tiên, xác nhận, vì sao 500 cảnh báo một ca là hệ thống hỏng) · **historian** · nối Ignition ↔ CODESYS ↔ ESP32 qua Modbus/OPC UA | ~2 tuần |
+| **D4** | **ISA-95** — các tầng từ cảm biến lên SCADA, MES, ERP; hệ của bạn nằm tầng nào, dữ liệu đi lên tới đâu thì đổi chủ | ~1 tuần |
+
+**Không mua PLC thật ở khối này.** CODESYS cho đúng tư duy PLC mà không tốn tiền phần cứng; tới khối P của Chặng 3 cầm Siemens thật thì chỉ còn học giao diện TIA Portal, không phải học lại tư duy.
+
+**Xong khi:** một dây chuyền giả lập chạy trên CODESYS, hiển thị và báo cảnh báo trên Ignition, nhận dữ liệu từ ESP32 thật — và giải thích được dữ liệu đi qua những tầng ISA-95 nào.
+
+---
+
+# Khối H — Lý thuyết điều khiển (mới, ngày 2026-12-15)
+
+*Lý do thêm: cả lộ trình trước đó không có chữ PID nào, trong khi băng chuyền, động cơ, nhiệt độ — chỗ nào trong nhà máy cũng là bài toán điều khiển. Đây cũng là nền chung cho phần robot ở Chặng 3 và Scientific ML ở Chặng 4: cả hai đều nói bằng phương trình vi phân.*
+
+| | Nội dung | Thời lượng |
+|---|---|---|
+| **H1** | **Mô hình hoá:** hệ động lực là gì · phương trình vi phân bậc 1–2 cho động cơ DC và hệ nhiệt · đáp ứng bậc thang · hằng số thời gian | ~1 tuần |
+| **H2** | **Hàm truyền và ổn định** ở mức dùng được: Laplace như một công cụ, cực và zero, vì sao hệ dao động hoặc mất ổn định · mô phỏng bằng Python (`scipy.signal` hoặc `python-control`) | ~1 tuần |
+| **H3** | **PID:** vai trò từng thành phần · **chỉnh tay trên giấy và trong mô phỏng** · bão hoà tích phân (anti-windup) · nhiễu ở thành phần vi phân | ~1 tuần |
+| **H4** | **Điều khiển rời rạc trên ESP32:** chu kỳ lấy mẫu và vì sao nó phải **đều** (nối về FreeRTOS ở Chặng 1) · PID điều tốc động cơ DC có encoder · đo đáp ứng thật, so với mô phỏng | ~1 tuần |
+
+**Không đụng ở khối này:** điều khiển tối ưu, MPC, điều khiển bền vững, không gian trạng thái sâu. Đó là chuyên ngành riêng — chỉ mở khi công việc thật đòi.
+
+**Xong khi:** động cơ thật giữ tốc độ khi bạn bóp trục bằng tay; có đồ thị đáp ứng thật chồng lên mô phỏng, và giải thích được vì sao hai đường lệch nhau ở đâu.
 
 ---
 

@@ -1231,7 +1231,7 @@ Viết script sinh báo cáo từ log — không đo bằng tay.
 
 # CHẶNG 2 — xem file riêng
 
-Bản đồ Chặng 2 (khối A–G, thứ tự ưu tiên, lý do, chi phí) nằm ở [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md).
+Bản đồ Chặng 2 (khối A–H, thứ tự ưu tiên, lý do, chi phí) nằm ở [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md).
 
 Nó là **bản đồ, chưa phải danh sách bài** — khi tới nơi bạn chọn 2–3 khối, không làm hết.
 

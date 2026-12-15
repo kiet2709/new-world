@@ -52,10 +52,10 @@ Không có mục nào trong Chặng 3 là "học lại từ đầu". Tất cả 
 |---|---|---|---|
 | **P** | PLC/HMI + băng chuyền thật | ~6–8 tuần | **Nhỏ nhất, đổi nhiều nhất.** Tạo ra giàn thử nghiệm vật lý cho T và V cắm vào |
 | **T** | TinyML và Efficient AI | ~5–6 tháng | Xếp chồng thẳng lên khối F của Chặng 2 |
-| **V** | 3D vision và multi-view geometry | ~6–8 tháng | Nặng nhất, học thuật nhất, hưởng lợi từ giàn của P |
+| **V** | 3D vision và multi-view geometry, **kèm robot ở mức tích hợp** | ~7–9 tháng | Nặng nhất, học thuật nhất, hưởng lợi từ giàn của P |
 | **R** | Kỷ luật nghiên cứu | xuyên suốt | Không phải một khối riêng — là cách bạn làm ba khối kia |
 
-Tổng ≈ **12–16 tháng**.
+Tổng ≈ **13–17 tháng**.
 
 > **Bạn xếp P cuối cùng và ghi "phần nhỏ thôi". Tôi đề nghị đưa nó lên đầu.** Lý do: nó biến toàn bộ Chặng 1+2 thành demo trông như production ngay lập tức, và nó tạo ra **chỗ để kiểm chứng thật** cho T và V. Học TinyML mà chạy trên dataset tải về thì khác hẳn học TinyML mà model phải điều khiển một cái cần gạt thật trên băng chuyền đang chạy.
 
@@ -200,6 +200,23 @@ Nếu nhắm nhà máy thì cần ít nhất một cảm biến chiều sâu th�
 | **Xếp/dỡ pallet** | Tự động hoá kho |
 | **Kiểm tra khuyết tật bề mặt** | Vết lõm, cong vênh — thứ ảnh 2D không thấy |
 
+## Robot ở mức tích hợp (bổ sung ngày 2026-12-15)
+
+Ba dòng đầu của bảng trên đều kết thúc bằng một cánh tay robot. Biết vật ở đâu trong 3D mà không nói được với robot thì mới đi được nửa đường.
+
+**Ranh giới:** học để **tích hợp** robot vào hệ của mình, không phải để thiết kế bộ điều khiển robot. Thiết kế robot là một ngành riêng.
+
+| | Nội dung | Thời lượng |
+|---|---|---|
+| **V-R1** | **Động học:** hệ toạ độ và phép biến đổi (dùng lại SO(3)/SE(3) của phần toán trước khối V) · động học thuận · động học nghịch ở mức hiểu vì sao có nhiều nghiệm hoặc vô nghiệm · điểm kỳ dị | ~1.5 tuần |
+| **V-R2** | **Quỹ đạo:** nội suy khớp và nội suy Descartes · giới hạn vận tốc, gia tốc · nối về PID ở khối H của Chặng 2 — mỗi khớp robot là một vòng PID | ~1 tuần |
+| **V-R3** | **ROS 2 ở mức dùng:** node, topic, service, TF · chạy một cánh tay trong mô phỏng (MoveIt) | ~1.5 tuần |
+| **V-R4** | **Hiệu chuẩn tay–mắt** (hand-eye calibration): camera gắn trên tay hoặc đứng ngoài · đưa toạ độ vật từ camera sang toạ độ robot · **đo sai số gắp thật** | ~1.5 tuần |
+
+**Phần cứng:** không bắt buộc. Mô phỏng đủ cho V-R1 đến V-R3. Nếu muốn chạm thật thì một cánh tay 4–6 trục giá rẻ cho học tập là đủ cho V-R4 — đừng mua robot công nghiệp.
+
+**Xong khi:** camera thấy vật → tính toạ độ 3D → robot (mô phỏng hoặc thật) gắp đúng vật, kèm con số sai số đo được và giải thích sai số đến từ chặng nào.
+
 ---
 
 # KHỐI R — Kỷ luật nghiên cứu
@@ -287,7 +304,7 @@ Nghe như mất mát, nhưng đó chính là cách người ta được trả ca
 
 ## 5. Điều kiện duy nhất — không thương lượng
 
-Chặng 3 là thêm **12–16 tháng**. Cộng dồn: **~30 tháng** kể từ hôm nay.
+Chặng 3 là thêm **13–17 tháng**. Cộng dồn: **~33 tháng** kể từ hôm nay (tính lại ngày 2026-12-15, sau khi thêm F8, khối D mở rộng, khối H và phần robot).
 
 > **Tới Chặng 3, bạn phải đang được trả tiền trong mảng này rồi** — đi làm, hoặc freelance đều đặn.
 
