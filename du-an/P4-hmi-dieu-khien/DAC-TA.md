@@ -1,6 +1,6 @@
 # P4 — HMI điều khiển
 
-> Chặng 1 · Dự án 4/6 · Mảng mới: **C#, Blazor, WPF** · Ước lượng ~4 tuần
+> Chặng 1 · Dự án 4/6 · Mảng mới: **C#, Blazor, WPF** (+ nếm thử PLC, tuỳ chọn) · Ước lượng ~4 tuần (+2–3 ngày nếu làm mốc 7)
 > Đầu vào: hệ của P3 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
@@ -23,6 +23,14 @@ App WPF và trang Blazor **dùng chung một core library**, xem số liệu t�
 4. **Blazor:** trang giám sát + nút điều khiển.
 5. **WPF:** app desktop dùng cùng core.
 6. **So sánh hai mặt tiền** bằng số đo và bằng trải nghiệm.
+7. **Nếm thử PLC** *(tuỳ chọn, ~2–3 ngày, thêm ngày 2026-12-25)*: cài **CODESYS** (PLC mềm miễn phí) lên chính con Pi, viết một đoạn **ladder** nhỏ — bấm nút thì bật đèn, tự tắt sau 10 giây (timer). Cho CODESYS làm **Modbus TCP slave**, đứng cạnh ESP32. HMI điều khiển được **cả hai**.
+
+   ```
+   WPF / Blazor ──▶ gateway P3 ──┬──▶ ESP32 ──▶ relay
+                                 └──▶ CODESYS trên Pi (PLC mềm, ladder)
+   ```
+
+   Mục đích: chạm PLC sớm để thấy nó **khác vi điều khiển ở đâu**, không phải học PLC. Ladder, Structured Text, PackML để dành cho Q3 ở Chặng 2.
 
 ## Đặc tả nghiệm thu
 
@@ -42,6 +50,11 @@ App WPF và trang Blazor **dùng chung một core library**, xem số liệu t�
 - [ ] WPF binding chạy đúng, không gọi tay hàm cập nhật; giải thích được vì sao chặn luồng UI làm app đơ
 - [ ] Giải thích được Blazor Server giữ kết nối SignalR và render ở đâu
 - [ ] Bảng so sánh Blazor vs WPF bằng số đo thật, và trả lời được: *"với nhà máy X tôi chọn cái nào, vì sao"*
+
+**Nếm thử PLC (chỉ khi làm mốc 7):**
+- [ ] HMI bật tắt được cả relay ESP32 lẫn đầu ra của PLC mềm, qua cùng một core library
+- [ ] Giải thích được **scan cycle** (đọc đầu vào → chạy logic → ghi đầu ra, lặp mãi) khác vòng `loop()` của ESP32 ở đâu
+- [ ] Trả lời được: *"vì sao nhà máy dùng PLC chứ không dùng ESP32 cho máy thật"* — ít nhất ba lý do
 
 ## Phá thử
 
