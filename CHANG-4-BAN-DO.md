@@ -1,7 +1,7 @@
 # CHẶNG 4 — Nền tảng sâu, FPGA và Scientific ML
 
 > **Ghi lại dự định, không phải cam kết.**
-> Chặng 1: [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md) · Chặng 2: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) · Chặng 3: [CHANG-3-BAN-DO.md](CHANG-3-BAN-DO.md)
+> Chặng 1: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) · Chặng 2: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) · Chặng 3: [CHANG-3-BAN-DO.md](CHANG-3-BAN-DO.md)
 >
 > *Viết ngày 2026-09-16.*
 
@@ -197,6 +197,6 @@ Cộng dồn từ hôm nay: **~43 tháng**, tức hơn ba năm rưỡi (tính l�
 
 ## Kỷ luật xuyên suốt: từ vựng ba thứ tiếng
 
-Từ Chặng 1 tới hết, mỗi bài ghi thuật ngữ mới vào [docs/tu-vung.md](docs/tu-vung.md) bằng **Việt · English · 日本語**.
+Từ Chặng 1 tới hết, mỗi mốc ghi thuật ngữ mới vào [docs/tu-vung.md](docs/tu-vung.md) bằng **Việt · English · 日本語**.
 
 Chi phí ~10 phút/bài, và nó compound: tới Chặng 4 bạn có một cuốn từ điển kỹ thuật ba thứ tiếng của riêng mình — thứ mà đọc paper, đọc datasheet Nhật, và phỏng vấn đều dùng tới.

@@ -74,7 +74,7 @@ Mục tiêu: tự dựng môi trường, nạp code qua CLI/VS Code, tránh IDE 
 
 ## 5. CHẶNG 1 — Xây combo lõi (thiết bị hiện có: ESP32-S3 + Pi)
 
-> **Bản chi tiết: [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md) — 6 dự án P1–P6 (gộp 64 bài), ~5.5–6 tháng.** Phần dưới đây chỉ là phác thảo gốc, giữ lại để nhớ ý định ban đầu.
+> **Bản chi tiết: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) — 6 dự án P1–P6, ~5.5–6 tháng.** Phần dưới đây chỉ là phác thảo gốc, giữ lại để nhớ ý định ban đầu.
 >
 > *Cách gọi tên: **CHẶNG** = giai đoạn lớn của sự nghiệp · **KHỐI** = nhóm bài trong một chặng · **BÀI** = đơn vị nhỏ nhất.*
 
@@ -175,7 +175,7 @@ Thứ tự đề xuất: **C (gỡ lỗi phần cứng) → F (machine learning 
 > | | Quyết định |
 > |---|---|
 > | **C# để làm web / thành .NET web dev** | ❌ **Vẫn LOẠI.** Đúng là đổi ghế trong cùng vùng nổ |
-> | **C# để viết ứng dụng điều khiển thiết bị có UI** | ✅ **NHẬN.** Vào Chặng 1, Khối 5 (bài 46–50) |
+> | **C# để viết ứng dụng điều khiển thiết bị có UI** | ✅ **NHẬN.** Vào Chặng 1, dự án P4 (HMI điều khiển) |
 >
 > **Bằng chứng thị trường (dò 2026-09-16):**
 > - **Nhật:** JD 制御ソフト開発 cho **半導体製造装置** (thiết bị sản xuất bán dẫn) và **電子部品検査装置** (thiết bị kiểm tra linh kiện) ghi rõ **GUI + điều khiển robot/băng tải, dùng C++ và C#**. Mảng **検査装置 + C# + OpenCV** đang được công ty offshore Việt Nam nhận từ Nhật — gần như đúng hồ sơ đang xây.

@@ -12,8 +12,8 @@ Phần lớn file này **không cần cho Chặng 1**. Đọc hết bây giờ l
 
 | Lúc nào | Đọc gì | Thời gian |
 |---|---|---|
-| **Trước bài 17** | **Chỉ mục 10 — Bảy quy tắc sống còn.** Đó là phần chặn bạn đốt board | ~5 phút |
-| Khi bài nào cần | Tra đúng mục đó: bài 17 → mục 3 · bài 18 → mục 4 · bài 20 → mục 2 · bài 25 → mục 7 · bài 41 → mục 9 | vài phút |
+| **Trước khi cắm dây lần đầu (P2)** | **Chỉ mục 10 — Bảy quy tắc sống còn.** Đó là phần chặn bạn đốt board | ~5 phút |
+| Khi mốc nào cần | Tra đúng mục đó: nút bấm, GPIO (P2) → mục 3, 9 · cảm biến I2C (P2) → mục 4 · ADC ESP32 (P3) → mục 2 · RS485 (P3) → mục 7 · relay, cần gạt (P4–P5) → mục 9 | vài phút |
 | **Khối C của Chặng 2** | Đọc trọn vẹn, cùng lúc cầm logic analyzer và đồng hồ | ~1 tuần |
 
 ### Và một quyết định mua sắm cắt được gần hết phần này
@@ -147,7 +147,7 @@ Ví dụ: R = 10kΩ, C = 100nF → τ = 1ms. Nút nảy 20ms thì cần τ lớn
 
 Ở tần số thấp và dây ngắn, dây điện là dây điện. Khi tín hiệu nhanh hoặc dây dài, dây trở thành **đường truyền** — có điện cảm, điện dung, và tín hiệu **dội ngược** ở đầu dây.
 
-Đó là lý do **RS485 cần điện trở đầu cuối 120Ω** ở hai đầu bus (bài 25). Thiếu nó: tín hiệu dội, méo, và lỗi CRC ngẫu nhiên trên dây dài — chạy tốt trên bàn, hỏng khi kéo 50 mét.
+Đó là lý do **RS485 cần điện trở đầu cuối 120Ω** ở hai đầu bus (P3). Thiếu nó: tín hiệu dội, méo, và lỗi CRC ngẫu nhiên trên dây dài — chạy tốt trên bàn, hỏng khi kéo 50 mét.
 
 **Quy tắc thực dụng:** dây tín hiệu càng ngắn càng tốt; dây dài thì dùng chuẩn vi sai (RS485, CAN) chứ không dùng tín hiệu đơn cực.
 

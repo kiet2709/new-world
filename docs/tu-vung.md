@@ -1,7 +1,7 @@
 # Từ vựng ba thứ tiếng — Việt · English · 日本語
 
-> **Kỷ luật xuyên suốt cả lộ trình.** Mỗi bài, khi gặp khái niệm mới, ghi nó vào đây bằng ba thứ tiếng.
-> Chi phí ~10 phút mỗi bài. Sau 64 bài của Chặng 1 bạn có một cuốn từ điển kỹ thuật của riêng mình.
+> **Kỷ luật xuyên suốt cả lộ trình.** Mỗi mốc, khi gặp khái niệm mới, ghi nó vào đây bằng ba thứ tiếng.
+> Chi phí vài phút mỗi mốc. Sau 6 dự án của Chặng 1 bạn có một cuốn từ điển kỹ thuật của riêng mình.
 
 ---
 
@@ -141,7 +141,7 @@ Không phải từ đơn — là cách người trong ngành nói:
 |---|---|---|
 | **稼働率を上げる** (かどうりつをあげる) | nâng tỉ lệ vận hành | Mục tiêu của gần như mọi dự án IoT nhà máy |
 | **歩留まりを改善する** (ぶどまりをかいぜんする) | cải thiện tỉ lệ đạt | Lý do người ta mua hệ thống vision của bạn |
-| **見逃しをなくす** (みのがしをなくす) | loại bỏ bỏ sót | Yêu cầu kinh điển của kiểm tra chất lượng — và nối thẳng vào bài 43 |
+| **見逃しをなくす** (みのがしをなくす) | loại bỏ bỏ sót | Yêu cầu kinh điển của kiểm tra chất lượng — và nối thẳng vào phần ngưỡng, FP/FN ở P5 |
 
 Ba câu này là **ngôn ngữ của người trả tiền**, không phải ngôn ngữ của kỹ sư. Nói được chúng là nói được lý do dự án tồn tại.
 

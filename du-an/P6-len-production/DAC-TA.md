@@ -1,0 +1,39 @@
+# P6 — Lên production
+
+> Chặng 1 · Dự án 6/6 · Mảng mới: **C++ nâng cao, hardening, CI** · Ước lượng ~3 tuần
+> Đầu vào: toàn bộ hệ P1–P5 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+
+## Hệ cần dựng
+
+Không thêm thành phần mới. Biến toàn bộ hệ P1–P5 từ **"demo chạy được"** thành **"dám cắm vào dây chuyền"**.
+
+## Mốc
+
+1. **C++ hiện đại cho nhúng:** RAII, smart pointer, `optional`, `span`, không cấp phát trong vòng lặp nóng.
+2. **Viết lại phần nóng** bằng C++ — chỉ khi số liệu nói là đáng.
+3. **Cross-compile arm64;** ESP32 bằng C++ và bài toán điện năng.
+4. **Hardening:** mất điện, mất mạng, dữ liệu bẩn.
+5. **Bảo mật tối thiểu.**
+6. **CI, đo lường, đóng gói:** GitHub Actions, báo cáo chạy dài ngày, README cho người lạ.
+
+## Đặc tả nghiệm thu
+
+**C++:**
+- [ ] Viết lại một module Python sang C++ sạch; `valgrind` không báo leak
+- [ ] Bảng số liệu viết lại phần nóng, kèm kết luận trung thực — **kể cả khi kết luận là "không đáng viết lại"**
+- [ ] Binary build trên PC chạy được trên Pi, và trên Pi không có gcc/cmake nào
+- [ ] Đo được mA của ESP32 khi chạy và khi ngủ; giảm điện năng có số liệu chứng minh
+
+**Hardening và bảo mật:**
+- [ ] **Bảng kiểm tra phá hoại** — mỗi dòng là một cách cố tình phá và kết quả hệ chịu được — đưa vào README
+- [ ] Không còn mật khẩu nào trong Git; MQTT từ chối client không có chứng chỉ
+- [ ] Nói được ba rủi ro bảo mật lớn nhất còn lại của hệ
+
+**Giao hàng:**
+- [ ] Badge CI xanh; một lần push tự ra image chạy được trên Pi
+- [ ] Báo cáo số liệu của **ít nhất 72 giờ chạy liên tục**
+- [ ] Một người lạ clone repo về và chạy được mà không cần hỏi bạn câu nào
+
+## Đầu ra Chặng 1
+
+Khi P6 xong, toàn bộ "Đầu ra Chặng 1" trong [CHANG-1-BAN-DO.md](../../CHANG-1-BAN-DO.md) phải đúng. Lúc đó: **vẽ lại sơ đồ hệ thống bằng tay, không nhìn tài liệu**, rồi so với bức vẽ đầu tiên (commit `b89f27a`, lấy lại bằng `git show b89f27a:lessons/00-buc-tranh-tong-the/lession0.drawio.png > ve-lan-1.png`).

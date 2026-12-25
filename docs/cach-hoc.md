@@ -19,12 +19,11 @@ Ranh giới nằm ở bước tự làm lại. Bỏ bước đó thì giao thứ
 
 ## Đơn vị học: dự án, không phải bài
 
-Một **dự án** là một hệ hoàn chỉnh từ thiết bị lên giao diện, gộp nhiều bài — không nhất thiết liền nhau. Dự án sau nâng cấp dự án trước (kiểu xoắn ốc). Danh sách dự án từng chặng: Chặng 1 ở `LO-TRINH-TUNG-BAI.md`, các chặng sau ở `CHANG-N-BAN-DO.md`.
+Một **dự án** là một hệ hoàn chỉnh từ thiết bị lên giao diện. Dự án sau nâng cấp dự án trước (kiểu xoắn ốc). Danh sách dự án từng chặng ở `CHANG-N-BAN-DO.md`; mỗi dự án có thư mục `du-an/PN-.../` với file `DAC-TA.md`.
 
-- Bản đồ 64 bài trong `LO-TRINH-TUNG-BAI.md` **giữ nguyên làm danh sách kiểm tra.**
-- Một dự án **chỉ xong khi đạt hết mục "Xong khi"** của mọi bài nó gộp.
+- Một dự án **chỉ xong khi đạt hết mục "Đặc tả nghiệm thu"** trong `DAC-TA.md`.
 - Mỗi dự án chia thành vài **mốc**. Vòng lặp dưới đây chạy cho từng mốc.
-- `LY-THUYET.md` của từng bài **đọc khi cần**, không bắt buộc đọc trước: gặp chỗ không hiểu thì mở đúng mục đó.
+- **Không có lý thuyết đọc trước.** Cần học gì thì học đúng lúc dự án đòi — từ bản làm mẫu, tài liệu chính thức, và câu hỏi của bạn.
 
 ---
 
@@ -38,7 +37,7 @@ Kể cả đoán sai — **nhất là khi đoán sai**. Khoảng cách giữa c�
 
 ### Bước 2 — Claude làm mẫu
 
-Code thật, **chạy thật**, giải thích từng dòng: dòng này làm gì, bỏ đi thì hỏng thế nào. Bản mẫu nằm trong thư mục riêng (`demo/`), tách khỏi bài bạn tự làm.
+Code thật, **chạy thật**, giải thích từng dòng: dòng này làm gì, bỏ đi thì hỏng thế nào. Bản mẫu nằm trong thư mục riêng (`du-an/PN-.../mau/`), tách khỏi phần bạn tự làm.
 
 ### Bước 3 — Hỏi qua hỏi lại
 
@@ -71,7 +70,7 @@ Ba mươi phút phá hoại dạy nhiều hơn ba giờ làm cho nó chạy. Và
 
 ### Bước 7 — Đóng sổ
 
-Nhật ký **3–5 dòng** cho mốc: đoán gì, thật ra thế nào, số đo thật, câu còn chưa trả lời được. Rồi **bạn tự commit**.
+Nhật ký **3–5 dòng** cho mốc, ghi vào `du-an/PN-.../NHAT-KY.md`: đoán gì, thật ra thế nào, số đo thật, câu còn chưa trả lời được. Rồi **bạn tự commit**.
 
 **Quy tắc cứng:** chưa qua bước 4 và 5 thì mốc **chưa xong**, dù đã hiểu cảm giác tới đâu. Không commit = chưa xong.
 

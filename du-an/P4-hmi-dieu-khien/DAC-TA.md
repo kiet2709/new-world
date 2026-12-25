@@ -1,0 +1,49 @@
+# P4 — HMI điều khiển
+
+> Chặng 1 · Dự án 4/6 · Mảng mới: **C#, Blazor, WPF** · Ước lượng ~4 tuần
+> Đầu vào: hệ của P3 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+
+## Hệ cần dựng
+
+```
+                 ┌── Blazor (trình duyệt, điện thoại) ──┐
+core library C# ─┤                                      ├──▶ gateway P3 ──▶ ESP32 ──▶ relay
+                 └── WPF (app desktop Windows) ─────────┘
+```
+
+App WPF và trang Blazor **dùng chung một core library**, xem số liệu từ P3 và **bật tắt relay trên ESP32**. Đây là lần đầu hệ có **chiều điều khiển** — và chiều này khó hơn chiều đo nhiều.
+
+*Vì sao HMI đứng trước vision (P5): có đường điều khiển chạy ổn trước, tới P5 AI chỉ việc cắm vào.*
+
+## Mốc
+
+1. **C# nền** cho người đã biết PHP: kiểu tĩnh, async/await, LINQ, quản lý tài nguyên.
+2. **.NET thật:** solution nhiều project, chạy bằng CLI, có test, cấu hình theo môi trường.
+3. **Tách lõi khỏi vỏ:** core library không biết gì về giao diện.
+4. **Blazor:** trang giám sát + nút điều khiển.
+5. **WPF:** app desktop dùng cùng core.
+6. **So sánh hai mặt tiền** bằng số đo và bằng trải nghiệm.
+
+## Đặc tả nghiệm thu
+
+**Hệ chạy:**
+- [ ] Bấm nút trên cả WPF lẫn Blazor → relay ESP32 đóng
+- [ ] Mở Blazor trên điện thoại cùng mạng → thấy số liệu cập nhật, bấm nút → relay kêu
+- [ ] **Gửi lệnh hai lần thì relay không gạt hai lần**
+- [ ] Mạng rớt giữa chừng → giao diện báo đúng trạng thái thật, không báo "đã bật" khi lệnh chưa tới
+
+**C# và .NET:**
+- [ ] Nói được ba lỗi kiểu tĩnh bắt được mà PHP để lọt tới lúc chạy
+- [ ] Giải thích được `async/await` thật ra làm gì; viết được vòng đọc dữ liệu có thể huỷ giữa chừng
+- [ ] Không có chuỗi kết nối nào nằm trong code
+
+**Kiến trúc và giao diện:**
+- [ ] Core library chạy và test được **hoàn toàn không có giao diện**
+- [ ] WPF binding chạy đúng, không gọi tay hàm cập nhật; giải thích được vì sao chặn luồng UI làm app đơ
+- [ ] Giải thích được Blazor Server giữ kết nối SignalR và render ở đâu
+- [ ] Bảng so sánh Blazor vs WPF bằng số đo thật, và trả lời được: *"với nhà máy X tôi chọn cái nào, vì sao"*
+
+## Phá thử
+
+- Bấm nút liên tục 50 lần. Hai người bấm cùng lúc từ hai giao diện.
+- Rút điện ESP32 khi relay đang đóng — sau khi bật lại, relay ở trạng thái nào, và giao diện nói gì?

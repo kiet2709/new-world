@@ -1,6 +1,6 @@
 # CHẶNG 2 — Bản đồ định hướng
 
-> **Ghi lại dự định, không phải cam kết.** Chặng 1 nằm ở [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md).
+> **Ghi lại dự định, không phải cam kết.** Chặng 1 nằm ở [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md).
 > Mở file này khi **sắp xong Chặng 1**, không phải trước đó.
 
 ---
@@ -51,7 +51,7 @@ Chặng 2 vì vậy dài thêm khoảng **3 tuần** so với ước lượng ba
 ## Thứ tự đề xuất: `C → F → H → A → B → E → D`
 
 - **C đầu tiên** vì rẻ nhất mà đổi nhiều nhất — cầm được logic analyzer là đổi hẳn cách gỡ lỗi I2C/Modbus, và dùng ngược lại được cho Chặng 1.
-- **F thứ hai** vì nó chữa đúng chỗ bạn thấy mù mờ nhất, **chỉ cần laptop** (làm được cả khi không có thiết bị trong tay), và nâng luôn giá trị của Khối 3 ở Chặng 1.
+- **F thứ hai** vì nó chữa đúng chỗ bạn thấy mù mờ nhất, **chỉ cần laptop** (làm được cả khi không có thiết bị trong tay), và nâng luôn giá trị của P5 (vision) ở Chặng 1.
 - *Ban đầu tôi xếp F cuối cùng vì nghĩ nó "ít cộng dồn". Bạn phản biện đúng: cái cần chữa không phải thiếu kiến thức AI, mà là **cảm giác mù mờ**.*
 - **H ngay sau F** vì dùng lại đúng phần toán vừa học ở F1 (đạo hàm), và thực hành trên ESP32 đã có sẵn — không cần mua gì thêm ngoài một động cơ DC có encoder.
 
@@ -145,7 +145,7 @@ E0 **không** học riêng cho AWS — học khái niệm, vì Azure/GCP đổi 
 | **F5** | **MLP:** tự code mạng 2 lớp bằng NumPy thuần · **lan truyền ngược tính tay trên giấy cho mạng 2-2-1** | ~2 tuần |
 | **F6** | **CNN:** **tích chập một cửa sổ tính tay** · công thức kích thước đầu ra `(W − K + 2P)/S + 1` · **đếm tham số từng lớp** · trường tiếp nhận · pooling · ước lượng FLOPs | ~2 tuần |
 | **F7** | **MobileNet:** **tự tính tỉ lệ giảm tham số và FLOPs của depthwise separable conv so với conv thường** | ~1 tuần |
-| **F8** | **Dữ liệu và gán nhãn — mức làm được việc:** tự chụp 150–300 ảnh cho bài toán đã chọn ở bài 41 · dựng **Label Studio hoặc CVAT trong Docker** · gán **box** (detection) và **mask** (segmentation) · viết **hướng dẫn gán nhãn một trang**, một tuần sau tự gán lại 30 ảnh để đo độ nhất quán của chính mình · chia train/val/test **theo lô hoặc ngày chụp, không theo từng ảnh** · **fine-tune YOLO detect và YOLO-seg** · so với model gốc trên cùng tập test | ~2 tuần |
+| **F8** | **Dữ liệu và gán nhãn — mức làm được việc:** tự chụp 150–300 ảnh cho bài toán đã chọn ở P5 của Chặng 1 · dựng **Label Studio hoặc CVAT trong Docker** · gán **box** (detection) và **mask** (segmentation) · viết **hướng dẫn gán nhãn một trang**, một tuần sau tự gán lại 30 ảnh để đo độ nhất quán của chính mình · chia train/val/test **theo lô hoặc ngày chụp, không theo từng ảnh** · **fine-tune YOLO detect và YOLO-seg** · so với model gốc trên cùng tập test | ~2 tuần |
 
 **Ghi chú quan trọng:**
 
@@ -160,7 +160,7 @@ E0 **không** học riêng cho AWS — học khái niệm, vì Azure/GCP đổi 
 **F7 khép vòng về Chặng 1.** Tỉ lệ giảm tham số của depthwise separable conv chính là **lý do MobileNet tồn tại**. Sau bài này bạn giải thích được vì sao model chạy nổi trên Pi, và INT8 thật ra đang đổi cái gì.
 
 **F8 là phía dữ liệu — thứ F1–F7 không đụng tới.** F1–F7 dạy hiểu model từ gốc; F8 dạy model lấy dữ liệu ở đâu ra. Bổ sung ngày 2026-12-15, vì cả bốn chặng trước đó không có bài nào về gán nhãn, mask hay fine-tune:
-- **Vì sao cần:** YOLO train sẵn chỉ biết khoảng 80 loại vật thông dụng — nó không biết "chai thiếu nắp". Phần lớn bài toán trong danh sách của bài 41 không giải được nếu chưa tự gán nhãn và fine-tune. Ngoài đời, vision nhà máy tốn công nhất ở dữ liệu, không phải ở model.
+- **Vì sao cần:** YOLO train sẵn chỉ biết khoảng 80 loại vật thông dụng — nó không biết "chai thiếu nắp". Phần lớn bài toán vision nhà máy (bài toán đã chọn ở P5) không giải được nếu chưa tự gán nhãn và fine-tune. Ngoài đời, vision nhà máy tốn công nhất ở dữ liệu, không phải ở model.
 - **Box hay mask:** box đủ khi chỉ cần biết *có hay không, ở đâu*. Mask cần khi phải biết *hình dạng hoặc diện tích* — vết xước dài bao nhiêu, nhãn dán lệch bao nhiêu. Mask tốn công gán gấp nhiều lần box, nên chỉ dùng khi bài toán đòi.
 - **Chất lượng nhãn là trần của model.** Nhãn không nhất quán thì model tốt mấy cũng không vượt qua được. Phép tự gán lại 30 ảnh sau một tuần cho bạn con số thật về độ nhất quán của chính mình.
 - **Chia tập theo lô, không theo ảnh:** cùng một sản phẩm chụp nhiều góc mà rơi vào cả train lẫn test thì điểm số đẹp giả — đây là rò rỉ dữ liệu, nối thẳng với F3.
@@ -249,7 +249,7 @@ Vì sao chia thế:
 
 ## G2 — OPC UA sâu
 
-Bài 28 ở Chặng 1 chỉ cho mức **dùng được**: dựng server, tạo node, đọc/ghi. "Sâu" là bốn thứ:
+P3 ở Chặng 1 chỉ cho mức **dùng được**: dựng server, tạo node, đọc/ghi. "Sâu" là bốn thứ:
 
 | | Nội dung |
 |---|---|

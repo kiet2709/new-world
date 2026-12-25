@@ -1,7 +1,7 @@
 # CHẶNG 3 — Bản đồ định hướng: chuyên gia và đường nghiên cứu
 
 > **Ghi lại dự định, không phải cam kết.**
-> Chặng 1: [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md) · Chặng 2: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)
+> Chặng 1: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) · Chặng 2: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)
 > Mở file này khi **sắp xong Chặng 2**, không phải trước đó.
 >
 > *Viết ngày 2026-09-16. Mọi thông tin về phương pháp và nguồn học ở đây sẽ cũ đi — khi tới nơi, dò lại trước khi tin.*
@@ -28,7 +28,7 @@ Hai đích này **không xung đột** nếu chọn đúng chỗ: một PhD côn
 Chúng **xếp chồng** lên cái đã có, không bắt đầu từ số 0:
 
 ```
-Chặng 1   ESP32-S3 · Pi · OpenCV · lượng tử hoá mức gọi thư viện (bài 38)
+Chặng 1   ESP32-S3 · Pi · OpenCV · lượng tử hoá mức gọi thư viện (P5)
           Modbus/MQTT/OPC UA · Docker · CI
                         ↓
 Chặng 2   CNN tính tay · MobileNet, tự tính depthwise separable (F6–F7)

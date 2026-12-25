@@ -7,13 +7,13 @@ Repo học tập và là **artifact cuối cùng**: camera → Pi (OpenCV/AI) �
 | File | Vai trò | Khi nào đọc |
 |---|---|---|
 | [lo-trinh-hoc-nhung-edge-ai.md](lo-trinh-hoc-nhung-edge-ai.md) | **La bàn** — tại sao đi hướng này, nguyên tắc tự quyết | Khi phân vân ngã rẽ, khi mất động lực |
-| [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md) | **Bản đồ Chặng 1** — 6 dự án P1–P6, kèm chi tiết 64 bài làm danh sách kiểm tra | Mỗi lần bắt đầu một dự án |
+| [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) | **Bản đồ Chặng 1** — 6 dự án P1–P6; đặc tả từng dự án nằm trong `du-an/` | Mỗi lần bắt đầu một dự án |
 | [docs/cach-hoc.md](docs/cach-hoc.md) | **Giao thức học** — vòng lặp một buổi, cách dùng AI | Trước bài đầu tiên, đọc lại mỗi khi thấy trôi |
 | [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) | **Bản đồ Chặng 2** — khối A–H, lấp lỗ hổng còn lại | **Khi sắp xong Chặng 1, không phải trước đó** |
 | [CHANG-3-BAN-DO.md](CHANG-3-BAN-DO.md) | **Bản đồ Chặng 3** — chuyên gia và đường nghiên cứu: TinyML, 3D vision, PLC/HMI | **Khi sắp xong Chặng 2** |
 | [CHANG-4-BAN-DO.md](CHANG-4-BAN-DO.md) | **Bản đồ Chặng 4** — FPGA hoặc Scientific ML, và nền tảng sâu; có phần **chuyển sớm** về Chặng 2–3 | Đọc mục 0 **ngay bây giờ** — nó đổi vị trí vài thứ |
-| [docs/dien-tu-toi-thieu.md](docs/dien-tu-toi-thieu.md) | **Điện tử tối thiểu** — tra khi cần | **Chỉ mục "7 quy tắc" trước bài 17**; đọc trọn ở khối C của Chặng 2 |
-| [docs/tu-vung.md](docs/tu-vung.md) | **Từ vựng Việt · English · 日本語** — kỷ luật xuyên suốt, ~10 phút mỗi bài | Mỗi bài |
+| [docs/dien-tu-toi-thieu.md](docs/dien-tu-toi-thieu.md) | **Điện tử tối thiểu** — tra khi cần | **Chỉ mục "7 quy tắc" trước khi cắm dây lần đầu (P2)**; đọc trọn ở khối C của Chặng 2 |
+| [docs/tu-vung.md](docs/tu-vung.md) | **Từ vựng Việt · English · 日本語** — kỷ luật xuyên suốt, vài phút mỗi mốc | Mỗi mốc |
 
 Khi la bàn và bản đồ mâu thuẫn: **la bàn thắng**.
 
@@ -44,11 +44,11 @@ Yêu cầu duy nhất trên máy Windows: **Docker Desktop + Git**. Không cài 
 | `db` | Postgres 16 (cổng 5432) | `ot` |
 | `grafana` | Dashboard (cổng 3000, admin/admin) | `ot` |
 
-Từ Khối 2 trở đi: `.\dev.ps1 up ot`.
+Từ P3 trở đi: `.\dev.ps1 up ot`. Lưu ý: `dev.ps1` chạy trong **PowerShell**; trong cmd thì gọi thẳng `docker compose ...`.
 
 ## Học theo dự án
 
-Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là một hệ hoàn chỉnh từ thiết bị lên giao diện, dự án sau nâng cấp dự án trước. 64 bài trong `lessons/` giữ lại làm **tài liệu tham khảo và danh sách kiểm tra** — dự án chỉ xong khi đạt "Xong khi" của mọi bài nó gộp. Cách học mỗi mốc: [docs/cach-hoc.md](docs/cach-hoc.md).
+Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là một hệ hoàn chỉnh từ thiết bị lên giao diện, dự án sau nâng cấp dự án trước. Mỗi dự án có một thư mục trong `du-an/` với file `DAC-TA.md` — dự án chỉ xong khi đạt hết mục "Đặc tả nghiệm thu" trong đó. Cách học mỗi mốc: [docs/cach-hoc.md](docs/cach-hoc.md).
 
 | Chặng | Dự án | Sợi chỉ chung |
 |---|---|---|
@@ -59,21 +59,15 @@ Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là m�
 
 ## Tiến độ Chặng 1 — 6 dự án, ~5.5–6 tháng
 
-Đánh dấu khi xong một dự án. Xong = đạt "Xong khi" của dự án **và** của mọi bài nó gộp, đã commit.
+Đánh dấu khi xong một dự án. Xong = đạt hết "Đặc tả nghiệm thu" trong `DAC-TA.md` của dự án, đã commit.
 
 - [x] **Bài 00–01** — Bức tranh tổng thể, Docker: vì sao container tồn tại *(làm theo cách cũ)*
-- [ ] **P1** — Trạm đo giả lập: Docker, Git, Python (bài 02–09)
-- [ ] **P2** — Lên phần cứng thật: C++, Pi, Linux nhúng (bài 10–22)
-- [ ] **P3** — Thêm nút ESP32: FreeRTOS, MQTT, Modbus (bài 23–33)
-- [ ] **P4** — HMI điều khiển: C#, Blazor, WPF (bài 50–58)
-- [ ] **P5** — Mắt và não: OpenCV, YOLO (bài 34–45)
-- [ ] **P6** — Lên production: C++ nâng cao, hardening, CI (bài 46–49, 59–63)
+- [ ] **P1** — Trạm đo giả lập: Docker, Git, Python
+- [ ] **P2** — Lên phần cứng thật: C++, Pi, Linux nhúng
+- [ ] **P3** — Thêm nút ESP32: FreeRTOS, MQTT, Modbus
+- [ ] **P4** — HMI điều khiển: C#, Blazor, WPF
+- [ ] **P5** — Mắt và não: OpenCV, YOLO
+- [ ] **P6** — Lên production: C++ nâng cao, hardening, CI
 
-Chi tiết từng dự án: [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md), mục "Chặng 1 theo dự án".
+Đặc tả từng dự án: `du-an/PN-.../DAC-TA.md`. Tổng quan: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md).
 
-## Tiện ích
-
-```bash
-bash scripts/scaffold-lessons.sh   # sinh lại thư mục bài từ bảng tra trong LO-TRINH-TUNG-BAI.md
-                                   # (chạy lại được, không ghi đè file đã có)
-```
