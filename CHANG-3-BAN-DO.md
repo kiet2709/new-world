@@ -61,6 +61,30 @@ Tổng ≈ **13–17 tháng**.
 
 ---
 
+## Chặng 3 theo dự án — đổi ngày 2026-12-25
+
+Ba dự án, và cả ba nâng cấp **cùng một băng chuyền**. Câu chuyện của cả chặng: *cần gạt đơn giản → AI chạy ngay trên chip nhỏ → robot gắp bằng thị giác 3D.* Các khối bên dưới giữ lại làm nội dung chi tiết.
+
+| # | Dự án | Khối | Mảng mới | Thời lượng |
+|---|---|---|---|---|
+| **S1** | **Giàn thử nghiệm thật** | P | PLC thật, TIA Portal, băng chuyền thật | ~6–8 tuần |
+| **S2** | **AI xuống chip nhỏ** | T + R | TinyML, nén model tận gốc | ~5–6 tháng |
+| **S3** | **Robot gắp bằng thị giác 3D** | V + robot + R | 3D vision, robot | ~7–9 tháng + 3–4 tuần toán |
+
+**S1 — Giàn thử nghiệm thật.** Thay CODESYS của Q3 (Chặng 2) bằng PLC Siemens thật và HMI KTP; băng chuyền thật có động cơ, cảm biến tiệm cận, xi lanh. Hệ vision nói chuyện với PLC qua Modbus/OPC UA. **Xong khi:** đạt "Đầu ra" của khối P.
+
+**S2 — AI xuống chip nhỏ.** Đưa model kiểm lỗi của Q2 **từ Pi xuống ESP32-S3 hoặc STM32**, ép theo kiểu MCUNet. So hai cách trên **cùng băng chuyền**: độ trễ, điện năng, độ chính xác. Tái lập kết quả của paper MCUNet là một mốc. **Xong khi:** model chạy trên vi điều khiển điều khiển được cần gạt thật, có bảng so sánh Pi vs vi điều khiển, và một báo cáo kỹ thuật.
+
+**S3 — Robot gắp bằng thị giác 3D.** Thay cần gạt bằng cánh tay robot. Camera chiều sâu hoặc laser line tìm vị trí 3D của vật lỗi; hiệu chuẩn tay–mắt; robot gắp vật ra khỏi băng chuyền. Mốc đầu tiên là phần toán (SVD, hình học xạ ảnh, SO(3)/SE(3)). **Xong khi:** đạt tiêu chí của mục "Robot ở mức tích hợp" trong khối V, kèm một báo cáo kỹ thuật.
+
+**Khối R không thành dự án riêng** — nó là cách làm S2 và S3. Mỗi dự án kết thúc bằng **một báo cáo kỹ thuật kiểu paper**: câu hỏi nghiên cứu, baseline tái lập được, số đo, và chỗ phương pháp thất bại. Cuối chặng có hai bản — đủ làm hồ sơ nếu đi đường PhD.
+
+**Hai điều khác Chặng 1 và 2:**
+- **Đây là dự án mặc định, không phải kế hoạch cứng.** Tới Chặng 3 bạn phải đang có thu nhập trong mảng này (mục 5). Công việc thật mang tới bài toán nào — khách cần đếm hàng 3D, cần AI trên thiết bị không có Pi — thì **thay dự án mặc định bằng bài toán đó**.
+- **S2 và S3 là hai ứng viên cho hướng đi sâu.** Theo mục 4, sau Chặng 3 phải thu hẹp về **một** hướng. Làm cả hai, bạn chọn bằng trải nghiệm thật, không bằng phỏng đoán.
+
+---
+
 # KHỐI P — PLC, HMI, và một băng chuyền thật
 
 *Mục tiêu: hệ thống thôi là "demo trên bàn", trở thành thứ trông như ở xưởng.*

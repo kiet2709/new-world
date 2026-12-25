@@ -10,9 +10,118 @@
 
 | Cấp | Nghĩa |
 |---|---|
-| **CHẶNG** | Giai đoạn lớn của sự nghiệp. Chặng 1 = 64 bài trong file này. Chặng 2 = [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) |
-| **KHỐI** | Nhóm bài bên trong một chặng. Chặng 1 có 7 khối (Khối 0 → Khối 6) |
-| **BÀI** | Đơn vị nhỏ nhất, 4–6 giờ, kết thúc bằng một commit |
+| **CHẶNG** | Giai đoạn lớn của sự nghiệp. Chặng 1 = file này. Chặng 2 = [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) |
+| **DỰ ÁN** | **Đơn vị làm việc** (từ 2026-12-25). Một hệ hoàn chỉnh từ thiết bị lên giao diện, gộp nhiều bài. Chặng 1 có 6 dự án: P1 → P6 |
+| **MỐC** | Một bước trong dự án. Mỗi mốc chạy vòng lặp 7 bước của [docs/cach-hoc.md](docs/cach-hoc.md) và kết thúc bằng một commit |
+| **KHỐI · BÀI** | Cách chia cũ: 7 khối, 64 bài. **Giữ lại làm danh sách kiểm tra** — mục "Xong khi" của từng bài là thước đo dự án đã phủ đủ chưa |
+
+---
+
+## Chặng 1 theo dự án — đổi ngày 2026-12-25
+
+**Vì sao đổi:** đi tuần tự từng bài thì các mảng nằm rời nhau — C#, Blazor, WPF nằm một mình ở cuối, chỉ còn là học framework. Gộp thành dự án **cắt ngang nhiều mảng** thì mảng nào cũng có chỗ dùng thật, đúng nguyên tắc 1 của la bàn: *học ở giao điểm, không học rời rạc*.
+
+**Kiểu xoắn ốc:** mỗi dự án là **một hệ hoàn chỉnh từ thiết bị lên giao diện**. Dự án sau **nâng cấp 1–2 tầng** của dự án trước — luôn có một thứ chạy được trọn vẹn, không bao giờ học một mảng tách rời.
+
+**Hai quy tắc giữ cho kiểu này không hỏng:**
+1. **Mỗi dự án chỉ đưa vào 1–2 mảng mới.** Phần còn lại là thứ đã biết. Bốn thứ mới cùng lúc thì khi hỏng không biết hỏng ở đâu.
+2. **Bản đồ 64 bài là danh sách kiểm tra độ phủ.** Dự án tự nhiên sẽ lướt qua phần chán mà cần (cứu lỗi Git, systemd, bảo mật). Xong dự án thì dò lại: **dự án chỉ xong khi đạt hết "Xong khi" của mọi bài nó gộp.**
+
+**Đổi thứ tự quan trọng nhất:** HMI (P4, bài 50–58) đưa **lên trước** vision (P5, bài 34–45). Có chiều điều khiển — bấm nút, relay đóng — trước khi thêm AI. Tới P5, AI chỉ cần cắm vào một đường điều khiển đã chạy ổn.
+
+| # | Dự án | Mảng mới | Gộp bài | Thời lượng ước lượng |
+|---|---|---|---|---|
+| **P1** | **Trạm đo giả lập** | Docker, Git, Python | 02–09 *(00–01 đã xong)* | ~2–3 tuần |
+| **P2** | **Lên phần cứng thật** | C++, Pi, Linux nhúng | 10–22 | ~4–5 tuần |
+| **P3** | **Thêm nút ESP32** | ESP32, FreeRTOS, MQTT, Modbus | 23–33 | ~4–5 tuần |
+| **P4** | **HMI điều khiển** | C#, Blazor, WPF | 50–58 | ~4 tuần |
+| **P5** | **Mắt và não** | OpenCV, YOLO | 34–45 | ~4–5 tuần |
+| **P6** | **Lên production** | C++ nâng cao, hardening, CI | 46–49, 59–63 | ~3 tuần |
+
+Thời lượng là **ước lượng cho người bắt đầu từ đầu**. Phần nào đã biết thì vòng lặp tự đi nhanh — làm lại bài mẫu và đề biến thể trơn tru là qua.
+
+### P1 — Trạm đo giả lập (bài 02–09)
+
+**Hệ:** cảm biến giả bằng Python chạy trong Docker → publish qua MQTT → một service nhận và ghi file → trang web đơn giản hiển thị số đo.
+
+**Mốc gợi ý:**
+1. Dockerfile cho app cảm biến giả — thứ tự lệnh và cache, đo kích thước image *(bài 02)*
+2. Dữ liệu sống sót qua `docker rm` — volume và bind mount *(bài 03)*
+3. Compose: app + Mosquitto + service ghi file nói chuyện với nhau qua mạng của compose *(bài 03)*. MQTT ở đây chỉ dùng như công cụ; lý thuyết MQTT để P3
+4. Trang web Python đơn giản đọc file và hiển thị *(bài 08–09)*
+5. Git cho cả dự án: làm trên nhánh, cố tình tạo conflict, làm hỏng rồi cứu bằng `reflog`, PR lên GitHub *(bài 04–07)*
+
+**Xong khi:** `docker compose up` một lệnh là chạy trọn hệ; xoá hết container thì dữ liệu vẫn còn; lịch sử Git sạch — **và** đạt "Xong khi" của bài 02–09.
+
+### P2 — Lên phần cứng thật (bài 10–22)
+
+**Hệ:** đúng hệ P1, nhưng cảm biến giả thay bằng **cảm biến I2C thật trên Pi**, chạy như một dịch vụ tự phục hồi, phần đọc cảm biến có bản C++.
+
+**Mốc gợi ý:**
+1. C++ trên PC: biên dịch, class, RAII — giải **cùng một bài toán** bằng Python và C++, có CMake và pytest *(bài 10–13)*
+2. Tiếp quản một hệ đang chạy, dựng Pi headless, Linux nền cho nhúng *(bài 14–16)*
+3. GPIO và cảm biến I2C/SPI thật thay cảm biến giả *(bài 17–18)*
+4. Chạy cả stack P1 trên Pi (arm64), truyền thiết bị I2C vào container *(bài 20–21)*
+5. systemd: rút điện, cắm lại, hệ tự lên *(bài 19)*
+6. Đường đọc cảm biến bằng C++, đo so với Python trên Pi *(bài 22)*
+
+**Xong khi:** rút điện Pi giữa chừng, cắm lại, hệ tự chạy tiếp không cần đụng tay; có bảng số Python vs C++ trên cùng máy — **và** đạt "Xong khi" của bài 10–22.
+
+*P2 là dự án lớn nhất. Nếu thấy dài thì tách đôi: P2a (C++ trên PC, bài 10–13) và P2b (Pi, bài 14–22).*
+
+### P3 — Thêm nút ESP32 (bài 23–33)
+
+**Hệ:** ESP32 đọc cảm biến → MQTT và Modbus → gateway trên Pi → Postgres → Grafana. Pi từ P2 thành trung tâm; ESP32 thành "thiết bị kiểu máy".
+
+**Mốc gợi ý:**
+1. ESP-IDF qua CLI, GPIO, ADC, timer *(bài 23–24)*
+2. FreeRTOS: task, queue — đọc cảm biến và gửi đi là hai task *(bài 25)*
+3. WiFi + MQTT: tự nối lại khi mất sóng; topic, QoS, LWT *(bài 26–27)*
+4. Modbus TCP slave trên ESP32, rồi Modbus RTU qua RS485 *(bài 28–29)*
+5. Gateway: tag map và polling; lưu Postgres; dashboard Grafana *(bài 30–31)*
+6. OPC UA ở mặt bắc gateway; compose nhiều service *(bài 32–33)*
+
+**Xong khi:** rút điện ESP32 → LWT báo trên dashboard trong vài giây; dữ liệu nhiều giờ nằm trong Postgres — **và** đạt "Xong khi" của bài 23–33.
+
+### P4 — HMI điều khiển (bài 50–58)
+
+**Hệ:** app WPF và trang Blazor **dùng chung một core library**, xem số liệu từ P3 và **bật tắt relay trên ESP32**. Đây là lúc có chiều điều khiển đầu tiên.
+
+**Mốc gợi ý:**
+1. C# nền, async, LINQ, hệ sinh thái .NET *(bài 50–52)*
+2. Kiến trúc tách lõi khỏi vỏ — core library không biết gì về giao diện *(bài 53)*
+3. Blazor: trang giám sát + nút điều khiển *(bài 54–55)*
+4. WPF: app desktop cùng core *(bài 56–57)*
+5. So sánh hai mặt tiền bằng số và bằng trải nghiệm *(bài 58)*
+
+**Xong khi:** bấm nút trên cả WPF lẫn Blazor → relay ESP32 đóng; **gửi lệnh hai lần thì relay không gạt hai lần**; mạng rớt giữa chừng thì giao diện báo đúng trạng thái thật — **và** đạt "Xong khi" của bài 50–58.
+
+### P5 — Mắt và não (bài 34–45)
+
+**Hệ:** camera trên Pi phát hiện vật lỗi → quyết định → ra lệnh ESP32 gạt qua đường điều khiển của P4 → kết quả hiện lên HMI.
+
+**Mốc gợi ý:**
+1. Ảnh số và OpenCV: xử lý ảnh, contour, đếm vật *(bài 34–36)*
+2. Pipeline camera; bản C++ của pipeline trên Pi, đo so với Python *(bài 37–38)*
+3. Khái niệm AI và metric; YOLO ở mức ứng dụng *(bài 39–40)*
+4. Chọn bài toán vision có thật — viết `docs/problem-statement.md` *(bài 41)*
+5. Nén và lượng tử hoá; ngưỡng và chống nháy *(bài 42–43)*
+6. Đóng gói AI service; **khép vòng** camera → relay *(bài 44–45)*
+
+**Xong khi:** vật lỗi đi qua → thiết bị phản ứng dưới 1 giây; có bảng phân rã độ trễ từng chặng; chạy liên tục 4 giờ; kết quả hiện trên HMI của P4 — **và** đạt "Xong khi" của bài 34–45.
+
+### P6 — Lên production (bài 46–49, 59–63)
+
+**Hệ:** toàn bộ hệ từ P1–P5, từ "demo chạy được" thành "dám cắm vào dây chuyền".
+
+**Mốc gợi ý:**
+1. C++ hiện đại cho nhúng; viết lại phần nóng *(bài 46–47)*
+2. Cross-compile arm64; ESP32 bằng C++ và tiết kiệm điện *(bài 48–49)*
+3. Hardening: mất điện, mất mạng, input bẩn *(bài 59)*
+4. Bảo mật tối thiểu *(bài 60)*
+5. CI bằng GitHub Actions; đo lường và báo cáo; đóng gói artifact *(bài 61–63)*
+
+**Xong khi:** đạt "Đầu ra Chặng 1" ở cuối file — **và** đạt "Xong khi" của bài 46–49, 59–63.
 
 ---
 
@@ -26,7 +135,7 @@ new_world/
 ├── Makefile             # bản tương đương khi ở Git Bash / WSL / trên Pi
 ├── docs/cach-hoc.md     # giao thức học mỗi buổi — đọc trước khi vào bài đầu
 ├── lessons/NN-ten-bai/  # mỗi bài một thư mục
-│   ├── LY-THUYET.md     #   TÔI viết — nền lý thuyết tối thiểu, đọc trước khi làm
+│   ├── LY-THUYET.md     #   TÔI viết — nền lý thuyết tối thiểu, đọc khi cần
 │   ├── README.md        #   đề bài + tiêu chí nghiệm thu
 │   └── NHAT-KY.md       #   BẠN viết — kẹt ở đâu, hiểu ra gì, số liệu đo được
 └── docs/                # tài liệu bạn tự viết ra trong quá trình học
@@ -46,24 +155,24 @@ new_world/
 
 | File | Ai viết | Khi nào |
 |---|---|---|
-| `LY-THUYET.md` | **Tôi viết** | Đọc **đầu tiên**, trước khi gõ dòng nào |
-| `README.md` | Tôi viết | Đọc sau lý thuyết — đề bài và tiêu chí xong |
-| `NHAT-KY.md` | **Bạn viết** | Trong và sau khi làm |
+| `LY-THUYET.md` | **Tôi viết** | **Đọc khi cần** — gặp chỗ không hiểu trong dự án thì mở đúng mục đó |
+| `README.md` | Tôi viết | Mục **"Xong khi"** là thước đo: dự án gộp bài này thì phải đạt nó |
+| `NHAT-KY.md` | **Bạn viết** | Nhật ký ngắn sau mỗi mốc — ghi vào thư mục của bài gần nhất với mốc đó |
 
 Quy tắc phân chia:
 
-- Khái niệm nền (layer là gì, staging area là gì, Modbus register là gì) → **tôi đưa cho bạn**. Đây không phải chỗ để mò.
-- Cách áp dụng, cách gỡ lỗi, cách đo, chọn phương án nào → **bạn tự vật lộn**. Đây mới là chỗ sinh ra kỹ sư.
+- Khái niệm nền và bản làm mẫu → **tôi đưa cho bạn**. Đây không phải chỗ để mò.
+- Làm lại không nhìn, đề biến thể, gỡ lỗi tôi cài vào, chọn phương án nào và đo → **bạn tự làm**. Đây mới là chỗ sinh ra kỹ sư.
 
 ---
 
 ## Bốn kỷ luật xuyên suốt (vi phạm là lộ trình hỏng)
 
-**1. Mỗi bài kết thúc bằng một commit.** Không có commit = bài chưa xong.
+**1. Mỗi mốc kết thúc bằng một commit.** Không có commit = mốc chưa xong.
 
 **2. Bài có nhãn `[SO-SÁNH]` phải viết bằng CẢ hai ngôn ngữ trên CÙNG một bài toán**, rồi điền bảng so sánh. Hai ngôn ngữ trên hai bài toán khác nhau = song song rời rạc, vô giá trị.
 
-**3. Phép thử tắt AI — cuối mỗi khối.** Chọn một phần đã làm, tắt AI, tự viết lại. Ghi kết quả trung thực:
+**3. Phép thử tắt AI — nằm sẵn trong mỗi mốc.** Bước 4 (làm lại bài mẫu, không nhìn) và bước 5 (làm đề biến thể) của [docs/cach-hoc.md](docs/cach-hoc.md) chính là phép thử này. Ghi kết quả trung thực:
 - *Hiểu từng bước, chỉ gõ chậm* → ổn, luyện thêm.
 - *Nhìn mà không hiểu vì sao nó chạy* → quay lại bài đó. Tín hiệu quan trọng nhất trong cả lộ trình.
 
@@ -75,17 +184,25 @@ Quy tắc phân chia:
 
 ## Nhịp học và thời lượng
 
-64 bài, 20+ giờ/tuần, ~4 bài/tuần → **16 tuần lý tưởng, 22–24 tuần thực tế** (~5.5–6 tháng). Luôn trượt, đó là bình thường.
+6 dự án, 20+ giờ/tuần → **khoảng 22–25 tuần** (~5.5–6 tháng) cho người bắt đầu từ đầu. Phần đã biết sẽ đi nhanh hơn; phần mới thường trượt — cả hai đều bình thường. Thời lượng từng dự án ở bảng P1–P6 phía trên.
+
+Cách chia cũ, giữ để tra:
 
 | Khối | Nội dung | Bài | Số bài |
 |---|---|---|---|
-| 0 | Nền tảng công cụ: Docker, Git, hai ngôn ngữ | 00–09 | 10 |
-| 1 | Embedded Linux trên Pi | 10–18 | 9 |
-| 2 | ESP32-S3 và cây cầu OT | 19–29 | 11 |
-| 3 | Thị giác máy và AI trên edge | 30–41 | 12 |
-| 4 | C++ vào cuộc | 42–45 | 4 |
-| 5 | Viết ứng dụng thật (C#) | 46–50 | 5 |
-| 6 | Chịu lỗi, CI, giao hàng | 51–55 | 5 |
+| 0 | Nền tảng: công cụ và ba ngôn ngữ | 00–13 | 14 |
+| 1 | Embedded Linux trên Pi | 14–22 | 9 |
+| 2 | ESP32-S3 và cây cầu OT | 23–33 | 11 |
+| 3 | Thị giác máy và AI trên edge | 34–45 | 12 |
+| 4 | C++ vào cuộc | 46–49 | 4 |
+| 5 | Viết ứng dụng thật (C#) | 50–58 | 9 |
+| 6 | Chịu lỗi, CI, giao hàng | 59–63 | 5 |
+
+---
+
+## Phần dưới đây: chi tiết từng bài
+
+Từ đây trở xuống là nội dung 64 bài theo cách chia cũ (khối → bài). **Không còn là thứ tự làm** — thứ tự làm là P1 → P6 ở đầu file. Dùng phần dưới để tra mục "Xong khi" của các bài mà dự án đang gộp, và đọc yêu cầu chi tiết khi cần.
 
 ---
 

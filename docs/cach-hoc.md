@@ -1,4 +1,4 @@
-# Cách học — giao thức cho mỗi thử thách
+# Cách học — giao thức cho mỗi dự án
 
 > Bản lộ trình nói *học gì*. File này nói *học thế nào*.
 > Cùng một nội dung, làm theo giao thức này ra kỹ sư; bỏ qua nó ra người copy code chạy được.
@@ -17,13 +17,13 @@ Ranh giới nằm ở bước tự làm lại. Bỏ bước đó thì giao thứ
 
 ---
 
-## Đơn vị học: thử thách, không phải bài
+## Đơn vị học: dự án, không phải bài
 
-Một **thử thách** gộp vài bài liền nhau thành một mục tiêu cụ thể (ví dụ: "đóng gói một app Python thành image, cho dữ liệu sống sót qua `rm`, chạy cùng MQTT broker").
+Một **dự án** là một hệ hoàn chỉnh từ thiết bị lên giao diện, gộp nhiều bài — không nhất thiết liền nhau. Dự án sau nâng cấp dự án trước (kiểu xoắn ốc). Danh sách dự án từng chặng: Chặng 1 ở `LO-TRINH-TUNG-BAI.md`, các chặng sau ở `CHANG-N-BAN-DO.md`.
 
 - Bản đồ 64 bài trong `LO-TRINH-TUNG-BAI.md` **giữ nguyên làm danh sách kiểm tra.**
-- Một thử thách **chỉ xong khi đạt hết mục "Xong khi"** của mọi bài nó gộp.
-- Mỗi thử thách chia thành vài **mốc**. Vòng lặp dưới đây chạy cho từng mốc.
+- Một dự án **chỉ xong khi đạt hết mục "Xong khi"** của mọi bài nó gộp.
+- Mỗi dự án chia thành vài **mốc**. Vòng lặp dưới đây chạy cho từng mốc.
 - `LY-THUYET.md` của từng bài **đọc khi cần**, không bắt buộc đọc trước: gặp chỗ không hiểu thì mở đúng mục đó.
 
 ---

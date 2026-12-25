@@ -35,6 +35,33 @@ Danh sách đúng. **Nhưng vị trí thì sai với ba trong bốn nhóm đầu
 
 ---
 
+## Chặng 4 theo dự án — đổi ngày 2026-12-25
+
+Hai nhánh, **chọn một theo bài toán**. Mỗi nhánh hai dự án, và cả hai nhánh vẫn đứng trên **băng chuyền của Chặng 3**. Nội dung chi tiết từng nhánh ở các mục bên dưới.
+
+| Nhánh | # | Dự án | Nội dung | Thời lượng |
+|---|---|---|---|---|
+| **FPGA** — bài toán cần tốc độ và độ trễ đoán trước được | **F1** | **Xử lý ảnh trên dòng pixel** | Đẩy tiền xử lý ảnh của camera băng chuyền xuống FPGA (Zynq/PYNQ), xử lý từng dòng pixel ngay khi tới. So với Pi: độ trễ và **độ dao động độ trễ**. Giai đoạn 1–4 của lộ trình FPGA | ~3–4 tháng |
+| | **F2** | **Tăng tốc model kiểm lỗi** | Chạy model lượng tử hoá của S2 trên FPGA bằng HLS hoặc systolic array. So **ba nền tảng trên cùng băng chuyền**: Pi, vi điều khiển (S2), FPGA. Giai đoạn 5–6 | ~3–4 tháng |
+| **Scientific ML** — bài toán cần vật lý, hoặc thiếu dữ liệu | **M1** | **Bản sao số của băng chuyền** | Mốc đầu: phương trình vi phân và phương pháp số. Học phương trình động lực của động cơ từ dữ liệu đã đo ở Q3 và S1 (Neural ODE, PINN). Bản sao chạy song song máy thật, cập nhật bằng **lọc Kalman** | ~3–4 tháng |
+| | **M2** | **Mô hình thay thế và bảo trì dự đoán** | FNO hoặc DeepONet thay mô phỏng nhiệt của động cơ; dự đoán quá nhiệt, mòn. Model đủ nhỏ để chạy trên edge — nối về TinyML của S2 | ~3–5 tháng |
+
+**Chiều sâu học thuật gắn vào dự án cần nó**, không học riêng:
+
+| Chủ đề | Gắn vào |
+|---|---|
+| Tối ưu hoá | M1, M2 — huấn luyện PINN rất khó hội tụ |
+| Hình học vi phân, SO(3)/SE(3) | S3 của Chặng 3 |
+| Xác suất nâng cao, lọc Kalman | M1 |
+| Lý thuyết thông tin | F2, và S2 của Chặng 3 |
+| Kiến trúc máy tính nâng cao | F1, F2 |
+
+**Mốc cuối của mỗi nhánh không phải "làm xong", mà là đặt được một câu hỏi mở.** Đây là bậc 4 ("tạo ra") trong thang độ sâu của Chặng 3. Kết thúc dự án thứ hai, phải chỉ ra được **chỗ phương pháp hiện có thất bại** trên băng chuyền của mình — câu hỏi đó là điểm xuất phát cho nghiên cứu, hoặc cho bài toán R&D công ty trả tiền.
+
+*Chặng này cách hiện tại hơn ba năm. Công cụ sẽ đổi, và rất có thể lúc đó bạn đã ở trong một lab hoặc nhóm R&D với bài toán riêng — bài toán thật luôn thắng dự án mặc định.*
+
+---
+
 # FPGA — nội dung thật của Chặng 4
 
 ## Vì sao nó hợp với bạn hơn vẻ ngoài

@@ -57,6 +57,68 @@ Chặng 2 vì vậy dài thêm khoảng **3 tuần** so với ước lượng ba
 
 ---
 
+## Chặng 2 theo dự án — đổi ngày 2026-12-25
+
+Giống Chặng 1: **đơn vị làm việc là dự án**, không phải khối. Các khối bên dưới giữ lại làm **nội dung chi tiết và danh sách kiểm tra**. Vòng lặp mỗi mốc theo [docs/cach-hoc.md](docs/cach-hoc.md).
+
+Cả bốn dự án đều **nâng cấp chính hệ thống cuối Chặng 1** (camera, Pi, ESP32, HMI) — không bắt đầu lại từ đầu.
+
+| # | Dự án | Khối gộp vào | Mảng mới | Thời lượng |
+|---|---|---|---|---|
+| **Q1** | **Nút STM32 viết từ thanh ghi** | C, nền kiến trúc + hợp ngữ, A, (G1) | Mạch điện, logic analyzer, bare-metal | ~11 tuần |
+| **Q2** | **Model kiểm lỗi của riêng bạn** | F — **F8 đưa lên đầu** | Dữ liệu, ML từ gốc | ~13 tuần |
+| **Q3** | **Băng chuyền mini có PID và PLC** | H, D, (G3) | Lý thuyết điều khiển, PLC/SCADA | ~10 tuần |
+| **Q4** | **Gateway công nghiệp đóng gói hoàn chỉnh** | B, E, (G2) | Embedded Linux thật, cloud | ~10 tuần |
+
+**Mỗi dự án ứng với một hướng nghề — chọn 2–3 theo JD đang gọi bạn:**
+
+| Dự án | Hướng nghề |
+|---|---|
+| Q1 | Nhúng thuần — JD đòi bare-metal |
+| Q2 | AI, vision |
+| Q3 | Tự động hoá |
+| Q4 | Nền tảng IoT, Embedded Linux |
+
+**Thứ tự nếu làm hết: Q1 → Q2 → Q3 → Q4** — giữ đúng lý do của thứ tự khối ở trên: C rẻ và đổi cách gỡ lỗi ngay; F chỉ cần laptop; H cần toán của F1.
+
+### Q1 — Nút STM32 viết từ thanh ghi
+
+**Hệ:** thêm một nút STM32 bare-metal vào hệ Chặng 1, cạnh ESP32. Đọc cảm biến bằng I2C **tự viết ở mức thanh ghi**, làm Modbus RTU slave nói chuyện với gateway. Hỏng thì soi bằng logic analyzer, không đoán mò.
+
+**Mốc gợi ý:** mạch điện tối thiểu (đầu khối C) → logic analyzer soi I2C/Modbus của chính hệ Chặng 1 → kiến trúc máy tính + đọc ARM assembly → STM32: GPIO, ngắt, timer, DMA bằng thanh ghi → I2C tự viết → Modbus RTU slave → *(tuỳ chọn)* CAN qua FDCAN của board G4 (G1).
+
+**Xong khi:** nút STM32 chạy trong hệ thật; có ảnh chụp logic analyzer chứng minh một lỗi đã tìm ra bằng đo chứ không bằng đoán — và đạt tiêu chí của khối C, A.
+
+### Q2 — Model kiểm lỗi của riêng bạn
+
+**Hệ:** tự chụp và gán nhãn bộ ảnh từ bài toán đã chọn ở P5 (F8), fine-tune YOLO, **thay model train sẵn trong hệ**. Các bài tự code từ gốc (F1–F7) **đều chạy trên chính bộ ảnh đó** — tự viết CNN bằng NumPy phân loại lỗi, rồi so với YOLO.
+
+**Vì sao F8 lên đầu:** có bộ ảnh của riêng mình trước thì mọi bài "tự code từ gốc" khô khan đều có dữ liệu thật để chạy, thay vì dataset tải về.
+
+**Mốc gợi ý:** F8 (chụp, gán nhãn box/mask, chia tập theo lô) → fine-tune YOLO, cắm vào hệ → F1 (gradient descent tay) → F2–F3 (model cổ điển trên đặc trưng trích từ ảnh của bạn, đánh giá đúng cách) → F4 → F5 (MLP NumPy) → F6–F7 (CNN tự viết, MobileNet) → so CNN tự viết với YOLO fine-tune.
+
+**Xong khi:** model fine-tune chạy trong hệ thật, tốt hơn model gốc trên tập test chia theo lô; giải thích được bằng số vì sao CNN tự viết thua hoặc thắng — và đạt tiêu chí của F1–F8.
+
+### Q3 — Băng chuyền mini có PID và PLC
+
+**Hệ:** động cơ có encoder giữ tốc độ bằng PID (H). CODESYS trên Pi đóng vai PLC điều khiển trình tự máy theo PackML (D). Ignition làm SCADA có cảnh báo. Nút dừng khẩn đi đúng đường an toàn (G3). Hệ vision từ Chặng 1 cắm vào băng chuyền này.
+
+**Mốc gợi ý:** H1–H3 trong mô phỏng → H4 PID động cơ thật → D1–D2 CODESYS, ladder, Structured Text, PackML → D3 Ignition + cảnh báo + historian → D4 ISA-95 → dừng khẩn theo G3.
+
+**Xong khi:** bóp trục động cơ, tốc độ giữ được; PLC mềm điều khiển trình tự, SCADA báo cảnh báo đúng; giải thích được vì sao dừng khẩn không đi qua PLC thường — và đạt tiêu chí của khối H, D.
+
+*Q3 là bản nháp của khối P ở Chặng 3: tới đó chỉ cần thay CODESYS bằng PLC thật, băng chuyền mini bằng băng chuyền thật.*
+
+### Q4 — Gateway công nghiệp đóng gói hoàn chỉnh
+
+**Hệ:** tự dựng image Linux cho Pi bằng Yocto hoặc Buildroot, chứa gateway; cập nhật từ xa (OTA); đẩy dữ liệu lên AWS IoT Core; mô hình dữ liệu OPC UA theo chuẩn ngành (G2).
+
+**Mốc gợi ý:** B (Buildroot/Yocto, device tree, u-boot) → OTA → E0 cloud nền tảng → E1 AWS IoT Core → G2 OPC UA companion specification.
+
+**Xong khi:** flash image tự dựng lên thẻ nhớ mới, Pi tự lên và đẩy dữ liệu lên cloud; cập nhật từ xa không cần cầm thẻ nhớ — và đạt tiêu chí của khối B, E.
+
+---
+
 # Khối E — Cloud (tách đôi theo đề xuất của bạn)
 
 Lao thẳng vào AWS IoT Core khi chưa biết cloud vận hành thế nào thì sẽ thành gõ theo tutorial rồi quên sạch — đúng cái bệnh mù mờ đang muốn chữa.

@@ -7,7 +7,7 @@ Repo học tập và là **artifact cuối cùng**: camera → Pi (OpenCV/AI) �
 | File | Vai trò | Khi nào đọc |
 |---|---|---|
 | [lo-trinh-hoc-nhung-edge-ai.md](lo-trinh-hoc-nhung-edge-ai.md) | **La bàn** — tại sao đi hướng này, nguyên tắc tự quyết | Khi phân vân ngã rẽ, khi mất động lực |
-| [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md) | **Bản đồ Chặng 1** — 64 bài, làm gì, xong khi nào | Mỗi lần bắt đầu một bài |
+| [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md) | **Bản đồ Chặng 1** — 6 dự án P1–P6, kèm chi tiết 64 bài làm danh sách kiểm tra | Mỗi lần bắt đầu một dự án |
 | [docs/cach-hoc.md](docs/cach-hoc.md) | **Giao thức học** — vòng lặp một buổi, cách dùng AI | Trước bài đầu tiên, đọc lại mỗi khi thấy trôi |
 | [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) | **Bản đồ Chặng 2** — khối A–H, lấp lỗ hổng còn lại | **Khi sắp xong Chặng 1, không phải trước đó** |
 | [CHANG-3-BAN-DO.md](CHANG-3-BAN-DO.md) | **Bản đồ Chặng 3** — chuyên gia và đường nghiên cứu: TinyML, 3D vision, PLC/HMI | **Khi sắp xong Chặng 2** |
@@ -19,7 +19,7 @@ Khi la bàn và bản đồ mâu thuẫn: **la bàn thắng**.
 
 ## Cách gọi tên
 
-**CHẶNG** = giai đoạn lớn của sự nghiệp · **KHỐI** = nhóm bài trong một chặng · **BÀI** = đơn vị nhỏ nhất, 4–6 giờ, kết thúc bằng một commit.
+**CHẶNG** = giai đoạn lớn của sự nghiệp · **DỰ ÁN** = đơn vị làm việc, một hệ hoàn chỉnh gộp nhiều bài · **MỐC** = một bước trong dự án, kết thúc bằng một commit · **KHỐI · BÀI** = cách chia cũ, giữ làm danh sách kiểm tra.
 
 ## Bắt đầu
 
@@ -46,17 +46,30 @@ Yêu cầu duy nhất trên máy Windows: **Docker Desktop + Git**. Không cài 
 
 Từ Khối 2 trở đi: `.\dev.ps1 up ot`.
 
-## Tiến độ Chặng 1 — 64 bài, ~5.5–6 tháng
+## Học theo dự án
 
-Đánh dấu khi xong một khối. Xong = đạt tiêu chí "Xong khi" **và** đã commit.
+Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là một hệ hoàn chỉnh từ thiết bị lên giao diện, dự án sau nâng cấp dự án trước. 64 bài trong `lessons/` giữ lại làm **tài liệu tham khảo và danh sách kiểm tra** — dự án chỉ xong khi đạt "Xong khi" của mọi bài nó gộp. Cách học mỗi mốc: [docs/cach-hoc.md](docs/cach-hoc.md).
 
-- [ ] **Khối 0** — Nền tảng công cụ: Docker, Git, hai ngôn ngữ (00–09)
-- [ ] **Khối 1** — Embedded Linux trên Pi (10–18)
-- [ ] **Khối 2** — ESP32-S3 và cây cầu OT (19–29)
-- [ ] **Khối 3** — Thị giác máy và AI trên edge (30–41)
-- [ ] **Khối 4** — C++ vào cuộc (42–45)
-- [ ] **Khối 5** — Viết ứng dụng thật: C# (46–50)
-- [ ] **Khối 6** — Chịu lỗi, CI, giao hàng (51–55)
+| Chặng | Dự án | Sợi chỉ chung |
+|---|---|---|
+| 1 | P1–P6 | Dựng hệ từ giả lập tới production |
+| 2 | Q1–Q4, chọn 2–3 | Mỗi dự án là một hướng nghề |
+| 3 | S1–S3 | Một băng chuyền, ba lần nâng cấp |
+| 4 | F1–F2 **hoặc** M1–M2 | Đào sâu tới câu hỏi chưa ai trả lời |
+
+## Tiến độ Chặng 1 — 6 dự án, ~5.5–6 tháng
+
+Đánh dấu khi xong một dự án. Xong = đạt "Xong khi" của dự án **và** của mọi bài nó gộp, đã commit.
+
+- [x] **Bài 00–01** — Bức tranh tổng thể, Docker: vì sao container tồn tại *(làm theo cách cũ)*
+- [ ] **P1** — Trạm đo giả lập: Docker, Git, Python (bài 02–09)
+- [ ] **P2** — Lên phần cứng thật: C++, Pi, Linux nhúng (bài 10–22)
+- [ ] **P3** — Thêm nút ESP32: FreeRTOS, MQTT, Modbus (bài 23–33)
+- [ ] **P4** — HMI điều khiển: C#, Blazor, WPF (bài 50–58)
+- [ ] **P5** — Mắt và não: OpenCV, YOLO (bài 34–45)
+- [ ] **P6** — Lên production: C++ nâng cao, hardening, CI (bài 46–49, 59–63)
+
+Chi tiết từng dự án: [LO-TRINH-TUNG-BAI.md](LO-TRINH-TUNG-BAI.md), mục "Chặng 1 theo dự án".
 
 ## Tiện ích
 
