@@ -160,7 +160,7 @@ Một thứ tự hợp lệ nếu làm hết: **Q5 → Q1 → Q6 → Q2 → Q3 �
 
 **Hệ:** động cơ có encoder giữ tốc độ bằng PID (H). CODESYS trên Pi đóng vai PLC điều khiển trình tự máy theo PackML (D). Ignition làm SCADA có cảnh báo. Nút dừng khẩn đi đúng đường an toàn (G3). Hệ vision từ Chặng 1 cắm vào băng chuyền này.
 
-**Mốc gợi ý:** H1–H3 trong mô phỏng → H4 PID động cơ thật → D1–D2 CODESYS, ladder, Structured Text, PackML → D3 nối CODESYS vào SCADA đã dựng ở Q6 → D4 ISA-95 → dừng khẩn theo G3.
+**Mốc gợi ý:** H1–H3 trong mô phỏng → H4 PID động cơ thật → D1–D2 CODESYS, ladder, Structured Text, PackML → D3 nối CODESYS vào SCADA đã dựng ở Q6 → **D3b panel HMI Weintek bằng giả lập** → D4 ISA-95 → dừng khẩn theo G3.
 
 **Xong khi:** bóp trục động cơ, tốc độ giữ được; PLC mềm điều khiển trình tự, SCADA báo cảnh báo đúng; giải thích được vì sao dừng khẩn không đi qua PLC thường — và đạt tiêu chí của khối H, D.
 
@@ -248,12 +248,17 @@ F8 cũng là đầu vào cho Chặng 3: khối T (TinyML) và khối V (3D visio
 | **D1** | **CODESYS trên Pi** — PLC mềm miễn phí, đúng chuẩn IEC 61131-3. **Scan cycle** và vì sao nó khác vòng lặp phần mềm thường · **ladder** (contact, coil, timer, counter, latch) | ~1.5 tuần |
 | **D2** | **Structured Text** — ngôn ngữ PLC gần lập trình nhất, đúng thế mạnh của bạn. Viết lại logic D1 bằng ST, so hai cách · máy trạng thái **PackML** cho một máy đóng gói giả lập | ~1.5 tuần |
 | **D3** | **SCADA Ignition:** tag, màn hình, **quản lý cảnh báo** (ưu tiên, xác nhận, vì sao 500 cảnh báo một ca là hệ thống hỏng) · **historian** · nối Ignition ↔ CODESYS ↔ ESP32 qua Modbus/OPC UA | ~2 tuần (~0.5 tuần nếu đã làm Q6) |
+| **D3b** | **Panel HMI đứng máy, bằng giả lập** (thêm 2026-12-25): **EasyBuilder Pro của Weintek** — miễn phí, có bộ giả lập chạy trên laptop · vẽ màn hình, gán tag, cảnh báo, công thức (recipe) · nối Modbus TCP với CODESYS · thiết kế cho cảm ứng: nút to, ít chữ, thao tác nguy hiểm phải xác nhận | ~2–3 ngày |
 | **D4** | **ISA-95** — các tầng từ cảm biến lên SCADA, MES, ERP; hệ của bạn nằm tầng nào, dữ liệu đi lên tới đâu thì đổi chủ | ~1 tuần |
 | **D5** | **SCADA sâu** (mới 2026-12-25, nằm trong Q6 — bắt buộc): Ignition cài trên **Windows Server** · đăng nhập bằng tài khoản **Active Directory**, phân quyền theo group (ai được xem, ai được bấm) · màn hình theo **ISA-101** (nền xám, chỉ tô màu khi bất thường) · cảnh báo theo **ISA-18.2** (ưu tiên, xác nhận, tạm ẩn có thời hạn, đo số cảnh báo mỗi giờ) · script và **báo cáo ca, báo cáo ngày** · historian, đẩy dữ liệu sang database cho tầng MES · backup và khôi phục cấu hình SCADA · *(tuỳ chọn)* dự phòng hai server, một chết máy kia chạy | ~3 tuần |
 
 **Vì sao D5 tách khỏi D3 và thành bắt buộc:** D3 nằm trong Q3, mà Q3 là dự án chọn — bỏ Q3 thì gần như không học SCADA. Trong khi JD SCADA/HMI ở Việt Nam ghi thẳng *"WinCC, InTouch, ATSCADA, C#"* — đúng chân dung của bạn. D5 đi cùng Windows Server vì **SCADA trong nhà máy thường chạy trên Windows Server**, đăng nhập bằng tài khoản domain. Làm Q6 rồi thì D3 trong Q3 chỉ còn là nối CODESYS vào SCADA có sẵn.
 
 **Xong khi (D5):** một người vận hành đăng nhập bằng tài khoản domain chỉ xem được, không bấm được; một ca chạy giả lập ra báo cáo ca tự động; xoá cấu hình SCADA rồi khôi phục từ backup; và giải thích được vì sao màn hình xám tốt hơn màn hình nhiều màu.
+
+**Vì sao Weintek:** panel HMI chuyên dụng là loại gặp **nhiều nhất** ngoài xưởng — gần như máy nào cũng có một cái gắn trên tủ điện — và Weintek là hãng phổ biến nhất ở xưởng, nhà chế tạo máy vừa và nhỏ ở Việt Nam. Dòng cMT nói được Modbus, MQTT, OPC UA, nên cắm thẳng được vào hệ của bạn.
+
+**Mua panel thật: tuỳ hứng, không bắt buộc.** Giả lập đủ cho khoảng 90% phần học. Khi có hứng, có tiền, hoặc gặp hàng cũ trôi nổi giá rẻ thì mua một cái về vọc (đấu nguồn 24V, nạp project, bấm thật). Đi hướng nhà máy đa quốc gia thì panel Siemens KTP đã có sẵn ở Chặng 3, S1.
 
 **Không mua PLC thật ở khối này.** CODESYS cho đúng tư duy PLC mà không tốn tiền phần cứng; tới khối P của Chặng 3 cầm Siemens thật thì chỉ còn học giao diện TIA Portal, không phải học lại tư duy.
 
