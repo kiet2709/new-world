@@ -40,7 +40,7 @@
 |---|---|---|
 | Nhúng (C/C++, Embedded Linux, STM32) | ~70% | Embedded Linux **ưu tiên** vì là bệ chạy AI. STM32 là nợ có kế hoạch trả, không xóa. |
 | AI (Python, vision/edge) | ~30% | Giá trị KHÔNG ở gõ Python (cái đó rẻ, để AI phụ). Giá trị ở *phán đoán*: chọn bài toán, tối ưu model cho thiết bị nhỏ, deploy. |
-| Docker / Git / Cloud | Song song (không tính %) | Là công cụ, học *qua dùng* + *dàn dựng case khó*. Cloud chỉ đủ deploy. |
+| Docker / Git / Cloud | Song song (không tính %) | Là công cụ, học *qua dùng* + *dàn dựng case khó*. Cloud **đủ để tự dựng và vận hành hệ của mình** (sửa 2026-12-25, xem mục 7). |
 | Giao thức công nghiệp (Modbus/MQTT) | Nhét vào phần nhúng | Xuất hiện trong MỌI JD IoT/nhúng. Chìa khóa cho Làn 1. Chỗ domain sản xuất phát huy. |
 
 **Về "công nghiệp không dùng Python":** đúng ở tầng OT (PLC chạy ladder/C), nhưng SAI khi kết luận học Modbus/MQTT bằng Python là "mô phỏng dỏm". Trong kiến trúc IoT có 2 tầng: OT (dưới, sát máy, không Python) và IT/edge (trên, xử lý/AI/dashboard, rất nhiều Python). Modbus/MQTT là *cây cầu*. Python nói Modbus/MQTT rất tốt (`pymodbus`, `paho-mqtt`) — đó chính xác là công việc thật của tầng bạn nhắm tới.
@@ -139,7 +139,7 @@ Sự thật: dự án cá nhân **không tự đẻ ra** các case khó nhất c
 >
 > Nhưng chỉnh lại một nửa: *"JD rời rạc"* là lý do để **CHỌN LỌC**, không phải để phủ hết. Phủ hết chính là cái bẫy "học cho đủ bộ". Phủ đầu những thứ **lặp lại ở gần như mọi JD**, bỏ phần đuôi tản mát.
 >
-> **Bản đồ đầy đủ: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)** — 8 khối A–H, có thứ tự ưu tiên, lý do, chi phí. Nó là **bản đồ, chưa phải danh sách bài**: khi tới nơi chọn vài khối, không làm hết. Cả gói ≈ 10–11 tháng.
+> **Bản đồ đầy đủ: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)** — 9 khối A–I, gom thành **3 dự án bắt buộc (Q5–Q7) + chọn 2–3 trong 4 dự án (Q1–Q4)**. Nó là **bản đồ, chưa phải danh sách bài**. Chặng 2 ≈ 11–14 tháng.
 >
 > **Vẫn giữ nguyên tinh thần cũ:** mở file đó khi **sắp xong Chặng 1**, không phải trước đó. Bạn-lúc-đó — đã phỏng vấn vài chỗ, có thể đã nhận job freelance — chọn giỏi hơn bạn-lúc-này.
 
@@ -147,7 +147,7 @@ Thứ tự đề xuất: **C (gỡ lỗi phần cứng) → F (machine learning 
 
 - **STM32 (khối A):** lấp lỗ hổng bare-metal. Học tới mức *hiểu và điều khiển được thiết bị*, đừng đuổi độ sâu vô tận. **Khi mua, chọn board có FDCAN** (họ G4, ví dụ Nucleo-G474RE ~$20–25) — đừng mua F7 Discovery (đắt gấp 3–4 lần, chỉ có bxCAN cổ điển, chân bị LCD/SDRAM chiếm, M7 có cache gây thêm hố DMA).
 - **C#:** xem mục dưới — điều khoản này đã đổi.
-- **Cloud (khối E):** **E0 cloud nền tảng trước, E1 AWS IoT sau.** Lao thẳng vào AWS IoT khi chưa hiểu cloud vận hành thế nào thì thành gõ theo tutorial rồi quên sạch.
+- **Server và cloud (khối I, E):** Q5–Q7 **bắt buộc**, Q5 làm ngay đầu Chặng 2. Trong khối E: **E0 cloud nền tảng trước, E1 AWS IoT sau.** Lao thẳng vào AWS IoT khi chưa hiểu cloud vận hành thế nào thì thành gõ theo tutorial rồi quên sạch.
 - **PLC (khối D):** **khoan mua** phần cứng PLC ở Chặng 2 — dùng **CODESYS** (PLC mềm miễn phí, chạy trên chính con Pi) + ESP32 + Modbus simulator. Học **ladder và Structured Text + một sản phẩm SCADA** — chọn **Ignition** (bản dùng thử đầy đủ chức năng) thay vì WinCC (license đắt).
 
 > ### Sửa ngày 2026-12-15 — từ "chỉ đọc hiểu" sang "hiểu và tích hợp được"
@@ -160,6 +160,17 @@ Thứ tự đề xuất: **C (gỡ lỗi phần cứng) → F (machine learning 
 > | **Thành kỹ sư lập trình PLC thuần / làm tủ điện, đi dây, hiện trường** | ❌ **Vẫn LOẠI.** Lý do cũ còn nguyên: lệch tạng, và kéo bạn ra khỏi giao điểm phần mềm + AI |
 >
 > Căn cước ở mục 0 **không đổi**: bạn vẫn là người bắc cầu IT↔OT. Cái đổi là cây cầu dài thêm về phía OT — bạn nói được tiếng của dân tự động hoá **đủ để thiết kế cùng họ**, không phải để thay họ.
+
+> ### Sửa ngày 2026-12-25 — từ "cloud chỉ đủ deploy" sang "dựng và vận hành được hệ của mình"
+>
+> Bản cũ ghi *"Cloud chỉ đủ deploy"*, và lộ trình không có chỗ nào dạy dựng server. Bạn chỉ ra lỗ hổng: nhà máy đặt server **ngay trong xưởng** (Linux lẫn Windows Server), SCADA chạy trên đó, và hệ nào cũng phải đi hết vòng đời — phát hành, theo dõi, backup, quay lui. Điều khoản đổi thành:
+>
+> | | Quyết định |
+> |---|---|
+> | **Dựng và vận hành chính hệ của mình** — server Linux và Windows tại xưởng (làm tay trước, Ansible/PowerShell sau), Active Directory, SCADA trên Windows Server, cloud trọn vòng đời (Terraform), CI/CD nhiều môi trường có rollback | ✅ **NHẬN.** Chặng 2: ba dự án **bắt buộc** Q5 (Linux), Q6 (Windows + SCADA), Q7 (cloud + CI/CD) |
+> | **Thành kỹ sư cloud / DevOps / quản trị hệ thống làm nghề chính** | ❌ **Vẫn LOẠI.** Đó là đổi ghế sang kỹ năng thuần số — đúng cái mục 0 cảnh báo |
+>
+> Ranh giới để tự kiểm: nếu đang học thứ gì đó **mà hệ thiết bị của bạn không cần tới**, là đã đi quá.
 
 ---
 

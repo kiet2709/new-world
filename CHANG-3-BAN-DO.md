@@ -328,7 +328,7 @@ Nghe như mất mát, nhưng đó chính là cách người ta được trả ca
 
 ## 5. Điều kiện duy nhất — không thương lượng
 
-Chặng 3 là thêm **13–17 tháng**. Cộng dồn: **~33 tháng** kể từ hôm nay (tính lại ngày 2026-12-15, sau khi thêm F8, khối D mở rộng, khối H và phần robot).
+Chặng 3 là thêm **13–17 tháng**. Cộng dồn: **~38 tháng** kể từ hôm nay (tính lại ngày 2026-12-25, sau khi thêm ba dự án bắt buộc Q5–Q7 ở Chặng 2; lần trước 2026-12-15 là ~33 tháng).
 
 > **Tới Chặng 3, bạn phải đang được trả tiền trong mảng này rồi** — đi làm, hoặc freelance đều đặn.
 

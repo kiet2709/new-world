@@ -9,7 +9,7 @@ Repo học tập và là **artifact cuối cùng**: camera → Pi (OpenCV/AI) �
 | [lo-trinh-hoc-nhung-edge-ai.md](lo-trinh-hoc-nhung-edge-ai.md) | **La bàn** — tại sao đi hướng này, nguyên tắc tự quyết | Khi phân vân ngã rẽ, khi mất động lực |
 | [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) | **Bản đồ Chặng 1** — 6 dự án P1–P6; đặc tả từng dự án nằm trong `du-an/` | Mỗi lần bắt đầu một dự án |
 | [docs/cach-hoc.md](docs/cach-hoc.md) | **Giao thức học** — vòng lặp một buổi, cách dùng AI | Trước bài đầu tiên, đọc lại mỗi khi thấy trôi |
-| [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) | **Bản đồ Chặng 2** — khối A–H, lấp lỗ hổng còn lại | **Khi sắp xong Chặng 1, không phải trước đó** |
+| [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) | **Bản đồ Chặng 2** — 3 dự án bắt buộc (server Linux, server Windows + SCADA, cloud + CI/CD) và chọn 2–3 trong 4 dự án theo hướng nghề | **Khi sắp xong Chặng 1, không phải trước đó** |
 | [CHANG-3-BAN-DO.md](CHANG-3-BAN-DO.md) | **Bản đồ Chặng 3** — chuyên gia và đường nghiên cứu: TinyML, 3D vision, PLC/HMI | **Khi sắp xong Chặng 2** |
 | [CHANG-4-BAN-DO.md](CHANG-4-BAN-DO.md) | **Bản đồ Chặng 4** — FPGA hoặc Scientific ML, và nền tảng sâu; có phần **chuyển sớm** về Chặng 2–3 | Đọc mục 0 **ngay bây giờ** — nó đổi vị trí vài thứ |
 | [docs/dien-tu-toi-thieu.md](docs/dien-tu-toi-thieu.md) | **Điện tử tối thiểu** — tra khi cần | **Chỉ mục "7 quy tắc" trước khi cắm dây lần đầu (P2)**; đọc trọn ở khối C của Chặng 2 |
@@ -53,7 +53,7 @@ Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là m�
 | Chặng | Dự án | Sợi chỉ chung |
 |---|---|---|
 | 1 | P1–P6 | Dựng hệ từ giả lập tới production |
-| 2 | Q1–Q4, chọn 2–3 | Mỗi dự án là một hướng nghề |
+| 2 | Q5–Q7 bắt buộc · Q1–Q4 chọn 2–3 | Bắt buộc: dựng server xưởng và đưa hệ lên cloud · Chọn: mỗi dự án là một hướng nghề |
 | 3 | S1–S3 | Một băng chuyền, ba lần nâng cấp |
 | 4 | F1–F2 **hoặc** M1–M2 | Đào sâu tới câu hỏi chưa ai trả lời |
 

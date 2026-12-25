@@ -187,7 +187,7 @@ Dòng cuối đáng nhấn: khối T của Chặng 3 **là ứng dụng** của 
 | **Đã chuyển sớm** | Mạch điện → khối C (Chặng 2) · Kiến trúc + hợp ngữ → trước khối A · Toán → trước F và V | nằm trong Chặng 2–3 |
 | **Chặng 4 thật** | **Một trong hai**: FPGA (6–8 tháng) hoặc Scientific ML (6–9 tháng) · + chiều sâu học thuật (song song, liên tục) | ~8–12 tháng |
 
-Cộng dồn từ hôm nay: **~43 tháng**, tức hơn ba năm rưỡi (tính lại ngày 2026-12-15).
+Cộng dồn từ hôm nay: **~48 tháng**, tức khoảng bốn năm (tính lại ngày 2026-12-25, sau khi thêm Q5–Q7 ở Chặng 2).
 
 **FPGA và Scientific ML là hai nhánh, chọn theo bài toán, không làm cả hai.** Bài toán cần tốc độ và độ trễ đoán trước được → FPGA. Bài toán cần mô phỏng vật lý nhanh hoặc học từ ít dữ liệu → SciML.
 

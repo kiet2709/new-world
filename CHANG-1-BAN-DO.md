@@ -92,4 +92,4 @@ new_world/
 
 ## Chặng 2
 
-Bản đồ Chặng 2 — 4 dự án Q1–Q4, mỗi dự án ứng với một hướng nghề — nằm ở [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md). Mở khi **sắp xong Chặng 1**; chọn 2–3 dự án, không làm hết.
+Bản đồ Chặng 2 nằm ở [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md): **3 dự án bắt buộc** Q5–Q7 (server Linux, server Windows kèm SCADA, cloud và CI/CD) và **chọn 2–3** trong Q1–Q4, mỗi dự án ứng với một hướng nghề. Mở khi **sắp xong Chặng 1**.

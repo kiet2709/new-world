@@ -15,6 +15,7 @@ Không thêm thành phần mới. Biến toàn bộ hệ P1–P5 từ **"demo ch
 4. **Hardening:** mất điện, mất mạng, dữ liệu bẩn.
 5. **Bảo mật tối thiểu.**
 6. **CI, đo lường, đóng gói:** GitHub Actions, báo cáo chạy dài ngày, README cho người lạ.
+7. **Phát hành và quay lui:** gắn phiên bản cho mỗi lần phát hành, rollback về bản trước, theo dõi sức khoẻ hệ bằng Prometheus + Grafana (đã có từ P3). Server tại xưởng, cloud và CI/CD nhiều môi trường để dành cho Q5–Q7 ở Chặng 2.
 
 ## Đặc tả nghiệm thu
 
@@ -31,6 +32,9 @@ Không thêm thành phần mới. Biến toàn bộ hệ P1–P5 từ **"demo ch
 
 **Giao hàng:**
 - [ ] Badge CI xanh; một lần push tự ra image chạy được trên Pi
+- [ ] Mỗi lần phát hành có tag phiên bản (`v1.2.0`); image trên Pi gắn đúng phiên bản đó, không dùng `latest`
+- [ ] Cố tình phát hành một bản lỗi → **một lệnh quay về bản trước**, có ghi thời gian thật
+- [ ] Dashboard sức khoẻ hệ: CPU, RAM, ổ đĩa, số lần container khởi động lại; có cảnh báo khi một service chết
 - [ ] Báo cáo số liệu của **ít nhất 72 giờ chạy liên tục**
 - [ ] Một người lạ clone repo về và chạy được mà không cần hỏi bạn câu nào
 
