@@ -5,6 +5,8 @@
 
 > **Đổi ngày 2026-12-25.** Giao thức cũ là "tự làm 60–90 phút không AI trước, rồi mới hỏi", mỗi bài 4–6 giờ. Chạy thử bài 00–01 thấy chậm và không hợp: bài 01 mất 5 giờ cho vài khái niệm. Giao thức mới dưới đây do bạn chọn: **xem làm mẫu trước, hỏi cho thông, rồi tự làm lại**.
 
+> **Chỉnh lần hai, ngày 2026-12-26 — bạn cầm lái từ bước 3 trở đi.** Claude làm mẫu toàn bộ (bước 1–2). Sau đó **bạn tự quyết** mốc đã qua hay chưa: phần nào thấy ổn thì đi tiếp, **không bắt buộc trả lời câu hỏi kiểm tra**. Phần nào thấy chưa ổn thì **bạn gọi**: tự làm lại rồi nhờ Claude xem, xin đề biến thể, hoặc nhờ Claude phá. Bước 3–6 bên dưới là **bộ công cụ bạn gọi khi cần**, không phải trạm bắt buộc. Nhật ký và commit (bước 7) vẫn giữ.
+>
 > **Chỉnh ngày 2026-12-26 — bạn chọn phần nào tự viết lại.** Các bước giữ nguyên, Claude vẫn làm mẫu **toàn bộ**. Cái đổi: ở bước 4–5, **bạn quyết định phần nào tự viết lại**, phần nào chỉ cần đọc hiểu và kiểm tra. Lý do: chỉ bạn biết mình yếu chỗ nào — có khi phần lõi đã nắm thì không cần viết lại, còn phần phụ lại chưa biết và muốn tìm hiểu. AI viết nhanh hơn và tốt hơn; cái cần giữ là **hiểu và kiểm soát được**, không phải gõ từng chữ.
 
 ---
@@ -78,7 +80,7 @@ Ba mươi phút phá hoại dạy nhiều hơn ba giờ làm cho nó chạy. Và
 
 Nhật ký **3–5 dòng** cho mốc, ghi vào `du-an/PN-.../NHAT-KY.md`: đoán gì, thật ra thế nào, số đo thật, câu còn chưa trả lời được, và **phần nào tự viết lại, phần nào chỉ đọc hiểu**. Rồi **bạn tự commit**.
 
-**Quy tắc cứng:** chưa qua bước 4–5 với **phần bạn đã chọn**, và chưa qua bước 6, thì mốc **chưa xong**, dù đã hiểu cảm giác tới đâu. Không commit = chưa xong.
+**Quy tắc:** bạn tự quyết mốc đã xong hay chưa. Thứ duy nhất bắt buộc là **nhật ký và commit** — không commit = chưa xong. Thước đo cuối cùng vẫn là mục "Đặc tả nghiệm thu" của dự án: tới đó, mọi ô phải tích được bằng việc đã làm thật.
 
 ---
 

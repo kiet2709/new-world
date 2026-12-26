@@ -13,13 +13,16 @@ cảm biến giả (Python) ──MQTT──▶ Mosquitto ──▶ service ghi 
 
 Mọi thành phần chạy trong Docker, dựng bằng **một lệnh** `docker compose up`. Không cần phần cứng.
 
-## Mốc
+## Bốn phần
 
-1. **Image cho cảm biến giả.** Tự viết Dockerfile; xếp thứ tự lệnh cho cache; đo kích thước image và thời gian build.
-2. **Dữ liệu bền.** Dữ liệu sống sót qua `docker rm` — volume và bind mount, biết khi nào dùng cái nào.
-3. **Compose nhiều service.** Cảm biến giả + Mosquitto + service ghi dữ liệu, nói chuyện qua mạng của compose. MQTT ở đây chỉ dùng như công cụ, lý thuyết để P3.
-4. **Trang web.** Python đọc dữ liệu đã ghi và hiển thị. Có `logging`, có generator đọc luồng dữ liệu.
-5. **Git cho cả dự án.** Làm trên nhánh, cố tình tạo conflict và giải, làm hỏng rồi cứu, PR lên GitHub.
+Mỗi phần **kết thúc bằng một hệ chạy được, lớn hơn phần trước**. Git dùng từ phần 1: mỗi phần làm trên một nhánh riêng, xong thì merge.
+
+| # | Phần | Hệ chạy được khi xong | Học | Ước lượng |
+|---|---|---|---|---|
+| **1** | **Một cảm biến trong một container** | Cảm biến giả chạy trong Docker, ghi dữ liệu ra file; xoá container, dữ liệu vẫn còn | Dockerfile, layer cache, kích thước image, volume và bind mount, `logging` | ~3–4 buổi |
+| **2** | **Ba service nói chuyện với nhau** | Cảm biến → Mosquitto → service ghi dữ liệu, dựng bằng một lệnh compose; qua được các bài phá thử | Compose, mạng giữa container, MQTT ở mức công cụ (lý thuyết để P3), service chịu lỗi | ~3–4 buổi |
+| **3** | **Trọn hệ có giao diện** | Thêm trang web; mở trình duyệt thấy số liệu chạy | Generator đọc luồng dữ liệu, bẫy `lst=[]`, ghép web vào compose | ~2–3 buổi |
+| **4** | **Làm hỏng rồi cứu bằng Git** | Lịch sử đủ: merge có conflict, revert, squash, tag, PR | Git nâng cao, `reflog` | ~2 buổi |
 
 ## Đặc tả nghiệm thu
 
