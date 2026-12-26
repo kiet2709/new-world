@@ -45,7 +45,7 @@ Yêu cầu duy nhất trên máy Windows: **Docker Desktop + Git**. Không cài 
 | `db` | Postgres 16 (cổng 5432) | `ot` |
 | `grafana` | Dashboard (cổng 3000, admin/admin) | `ot` |
 
-Từ P3 trở đi: `.\dev.ps1 up ot`. Lưu ý: `dev.ps1` chạy trong **PowerShell**; trong cmd thì gọi thẳng `docker compose ...`.
+Hệ của mỗi dự án dựng bằng `docker compose up` **trong thư mục của dự án đó** (`du-an/PN-.../`). Compose ở gốc chỉ là môi trường làm việc chung. Lưu ý: `dev.ps1` chạy trong **PowerShell**; trong cmd thì gọi thẳng `docker compose ...`.
 
 ## Học theo dự án
 

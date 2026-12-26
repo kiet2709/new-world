@@ -29,7 +29,7 @@ Pi của P2 thành trung tâm. ESP32 đóng vai **"thiết bị kiểu máy"**. 
 ## Đặc tả nghiệm thu
 
 **Hệ chạy:**
-- [ ] Một lệnh `docker compose --profile ot up -d` dựng cả hệ; `docker kill` bất kỳ service nào → hệ tự hồi phục trong 30 giây
+- [ ] Một lệnh `docker compose up -d` **trong thư mục P3** dựng cả hệ; `docker kill` bất kỳ service nào → hệ tự hồi phục trong 30 giây
 - [ ] Chạy liên tục 24 giờ → biểu đồ Grafana liền mạch; tắt DB 10 phút → dữ liệu vẫn về đủ sau khi bật lại
 
 **ESP32:**

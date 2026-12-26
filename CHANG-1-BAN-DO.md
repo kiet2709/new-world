@@ -49,16 +49,19 @@
 
 ```
 new_world/
-├── docker/              # Dockerfile Python + C++ + mosquitto.conf
-├── docker-compose.yml   # py, cpp (mặc định) + mqtt, db, grafana (profile "ot")
+├── docker/              # môi trường làm việc chung: Dockerfile Python + C++
+├── docker-compose.yml   # chỉ dựng shell py, cpp để làm việc — không phải hệ của dự án nào
 ├── dev.ps1              # cửa vào trên Windows (chạy trong PowerShell, không phải cmd)
 ├── Makefile             # bản tương đương khi ở Git Bash / WSL / trên Pi
 ├── du-an/PN-ten-du-an/  # mỗi dự án một thư mục
 │   ├── DAC-TA.md        #   đặc tả: hệ cần dựng, mốc, tiêu chí nghiệm thu
 │   ├── NHAT-KY.md       #   BẠN viết — vài dòng mỗi mốc
-│   └── ...              #   code, Dockerfile, ghi chú của dự án
+│   ├── mau/             #   code Claude làm mẫu
+│   └── ...              #   code, Dockerfile, docker-compose.yml, dữ liệu, ghi chú của dự án
 └── docs/                # cách học, từ vựng, điện tử tối thiểu, tài liệu bạn tự viết
 ```
+
+**Quy tắc thư mục (2026-12-26):** mọi file và thư mục thuộc dự án nào thì **tạo và gói gọn trong `du-an/PN-.../` của dự án đó** — kể cả Dockerfile, `docker-compose.yml`, file cấu hình, dữ liệu, script. Không rải ra gốc repo. Mỗi dự án tự dựng được hệ của nó bằng lệnh chạy **trong chính thư mục dự án**. Dự án sau cần lại thứ của dự án trước thì **chép sang và nâng cấp**, không trỏ ngược sang thư mục cũ — để dự án cũ luôn còn nguyên trạng thái lúc xong.
 
 ---
 

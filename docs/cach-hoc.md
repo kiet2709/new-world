@@ -23,7 +23,7 @@ Ranh giới nằm ở chỗ **hiểu và kiểm soát được**: phần nào b�
 
 ## Đơn vị học: dự án, không phải bài
 
-Một **dự án** là một hệ hoàn chỉnh từ thiết bị lên giao diện. Dự án sau nâng cấp dự án trước (kiểu xoắn ốc). Danh sách dự án từng chặng ở `CHANG-N-BAN-DO.md`; mỗi dự án có thư mục `du-an/PN-.../` với file `DAC-TA.md`.
+Một **dự án** là một hệ hoàn chỉnh từ thiết bị lên giao diện. Dự án sau nâng cấp dự án trước (kiểu xoắn ốc). Danh sách dự án từng chặng ở `CHANG-N-BAN-DO.md`; mỗi dự án có thư mục `du-an/PN-.../` với file `DAC-TA.md`. **Mọi file của dự án nằm gọn trong thư mục đó** (xem quy tắc thư mục ở CHANG-1-BAN-DO.md).
 
 - Một dự án **chỉ xong khi đạt hết mục "Đặc tả nghiệm thu"** trong `DAC-TA.md`.
 - Mỗi dự án chia thành vài **mốc**. Vòng lặp dưới đây chạy cho từng mốc.
