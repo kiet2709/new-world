@@ -23,6 +23,7 @@ camera ──▶ Pi: OpenCV / YOLO ──▶ quyết định ──▶ đường
 4. **Chọn bài toán thật:** viết `docs/problem-statement.md`.
 5. **Nén và ngưỡng:** lượng tử hoá FP32 → INT8; ngưỡng và chống nháy.
 6. **Đóng gói và khép vòng:** AI service multi-stage image; camera → relay.
+7. **Đồ gá camera** *(tuỳ chọn nhưng nên làm, ~3–4 ngày, thêm 2026-12-26)*: **tính trước** khoảng cách camera, trường nhìn (FOV) và số pixel trên mỗi milimét cần cho vết lỗi nhỏ nhất, từ tiêu cự và cảm biến của camera. Rồi vẽ 3D giá đỡ camera bằng **FreeCAD** hoặc **Fusion 360** (bản cá nhân miễn phí), xuất **bản vẽ 2D có kích thước**, in 3D hoặc cắt mica. Vision nhà máy hỏng vì gá camera lung lay nhiều hơn vì model kém.
 
 ## Đặc tả nghiệm thu
 
@@ -43,6 +44,11 @@ camera ──▶ Pi: OpenCV / YOLO ──▶ quyết định ──▶ đường
 - [ ] Chọn cấu hình nén và **biện hộ bằng số**: mất bao nhiêu accuracy, nhanh gấp mấy lần, nhỏ hơn mấy lần
 - [ ] Chạy thật 1 giờ, **đếm tay FP/FN**, chỉnh ngưỡng có căn cứ
 - [ ] Image AI service nhỏ hơn bản ngây thơ ít nhất 3 lần, chạy trên Pi, không chạy bằng root — so với con số ghi ở P1
+
+**Đồ gá (chỉ khi làm mốc 7):**
+- [ ] Bảng tính FOV và pixel/mm làm **trước** khi gá; đo lại trên ảnh thật, sai số dưới 10%
+- [ ] Bản vẽ 2D đủ để người khác làm lại đúng cái giá đó mà không cần hỏi bạn
+- [ ] Gõ nhẹ vào giá → ảnh không xê dịch đủ để làm sai kết quả
 
 ## Phá thử
 

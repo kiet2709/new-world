@@ -71,7 +71,7 @@ Ba dự án, và cả ba nâng cấp **cùng một băng chuyền**. Câu chuy�
 | **S2** | **AI xuống chip nhỏ** | T + R | TinyML, nén model tận gốc | ~5–6 tháng |
 | **S3** | **Robot gắp bằng thị giác 3D** | V + robot + R | 3D vision, robot | ~7–9 tháng + 3–4 tuần toán |
 
-**S1 — Giàn thử nghiệm thật.** Thay CODESYS của Q3 (Chặng 2) bằng PLC Siemens thật và HMI KTP; băng chuyền thật có động cơ, cảm biến tiệm cận, xi lanh. Hệ vision nói chuyện với PLC qua Modbus/OPC UA. **Xong khi:** đạt "Đầu ra" của khối P.
+**S1 — Giàn thử nghiệm thật.** Thay CODESYS của Q3 (Chặng 2) bằng PLC Siemens thật và HMI KTP; băng chuyền thật có động cơ, cảm biến tiệm cận, xi lanh. Hệ vision nói chuyện với PLC qua Modbus/OPC UA. **Bản vẽ trước, đấu dây sau:** lập bộ bản vẽ điện đầy đủ cho giàn thật (mức J2 của Chặng 2, lần này với PLC Siemens, xi lanh, cảm biến tiệm cận, và bản vẽ khí nén nếu có xi lanh), đấu xong thì cập nhật bản hoàn công. **Xong khi:** đạt "Đầu ra" của khối P, và bộ bản vẽ hoàn công khớp với giàn thật.
 
 **S2 — AI xuống chip nhỏ.** Đưa model kiểm lỗi của Q2 **từ Pi xuống ESP32-S3 hoặc STM32**, ép theo kiểu MCUNet. So hai cách trên **cùng băng chuyền**: độ trễ, điện năng, độ chính xác. Tái lập kết quả của paper MCUNet là một mốc. **Xong khi:** model chạy trên vi điều khiển điều khiển được cần gạt thật, có bảng so sánh Pi vs vi điều khiển, và một báo cáo kỹ thuật.
 

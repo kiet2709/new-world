@@ -139,7 +139,7 @@ Sự thật: dự án cá nhân **không tự đẻ ra** các case khó nhất c
 >
 > Nhưng chỉnh lại một nửa: *"JD rời rạc"* là lý do để **CHỌN LỌC**, không phải để phủ hết. Phủ hết chính là cái bẫy "học cho đủ bộ". Phủ đầu những thứ **lặp lại ở gần như mọi JD**, bỏ phần đuôi tản mát.
 >
-> **Bản đồ đầy đủ: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)** — 9 khối A–I, gom thành **3 dự án bắt buộc (Q5–Q7) + chọn 2–3 trong 4 dự án (Q1–Q4)**. Nó là **bản đồ, chưa phải danh sách bài**. Chặng 2 ≈ 11–14 tháng.
+> **Bản đồ đầy đủ: [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md)** — 10 khối A–J, gom thành **3 dự án bắt buộc (Q5–Q7) + chọn 2–3 trong 4 dự án (Q1–Q4)**. Nó là **bản đồ, chưa phải danh sách bài**. Chặng 2 ≈ 11–14 tháng.
 >
 > **Vẫn giữ nguyên tinh thần cũ:** mở file đó khi **sắp xong Chặng 1**, không phải trước đó. Bạn-lúc-đó — đã phỏng vấn vài chỗ, có thể đã nhận job freelance — chọn giỏi hơn bạn-lúc-này.
 
@@ -171,6 +171,15 @@ Thứ tự đề xuất: **C (gỡ lỗi phần cứng) → F (machine learning 
 > | **Thành kỹ sư cloud / DevOps / quản trị hệ thống làm nghề chính** | ❌ **Vẫn LOẠI.** Đó là đổi ghế sang kỹ năng thuần số — đúng cái mục 0 cảnh báo |
 >
 > Ranh giới để tự kiểm: nếu đang học thứ gì đó **mà hệ thiết bị của bạn không cần tới**, là đã đi quá.
+
+> ### Sửa ngày 2026-12-26 — thêm bản vẽ kỹ thuật
+>
+> Một buổi phỏng vấn thật đã hỏi tới bản vẽ điện và bản vẽ cơ khí. Bên IT không ai đòi, nhưng muốn **hơn người** ở vai bắc cầu thì phải đọc được bản vẽ của máy mình tích hợp.
+>
+> | | Quyết định |
+> |---|---|
+> | **Đọc thành thạo bản vẽ điện công nghiệp, P&ID, bản vẽ cơ khí; tự lập bộ bản vẽ đầy đủ cho hệ của mình; AutoCAD và CAD 3D ở mức làm đồ gá** | ✅ **NHẬN.** Chặng 1: P3 (sơ đồ đấu nối), P5 (đồ gá camera) · Chặng 2: khối J trong Q3 và Q2 · Chặng 3: bản vẽ giàn thật ở S1 |
+> | **Thiết kế tủ điện, cấp điện nhà xưởng, thiết kế máy cơ khí làm nghề** | ❌ **LOẠI.** Cùng lý do với tủ điện và hiện trường ở trên |
 
 ---
 

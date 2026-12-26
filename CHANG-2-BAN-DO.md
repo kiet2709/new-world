@@ -28,7 +28,7 @@ Cả gói tám khối A–H ≈ **10–11 tháng** (đã tính F8, khối D mở
 
 ---
 
-## Chín khối, xếp theo độ đòn bẩy
+## Mười khối, xếp theo độ đòn bẩy
 
 | Khối | Nội dung | Bịt lỗ hổng nào | Thời lượng |
 |---|---|---|---|
@@ -39,6 +39,7 @@ Cả gói tám khối A–H ≈ **10–11 tháng** (đã tính F8, khối D mở
 | **E** | **E0 Cloud nền tảng** → **E1 AWS IoT Core** → **E2 triển khai cloud trọn vòng đời** → **E3 CI/CD đầy đủ** (E2–E3 mới 2026-12-25) | Xuất hiện dày trong JD IoT · "chưa từng tự đưa một hệ lên chạy thật" | ~2 + 3 + 3 + 3 tuần |
 | **D** | **Phía OT thật** (mở rộng 2026-12-15, chi tiết bên dưới): PLC qua **CODESYS** trên Pi — ladder **và Structured Text** · SCADA **Ignition** (bản dùng thử đầy đủ chức năng, không tốn license như WinCC) · ISA-95, PackML, quản lý cảnh báo, historian · **D5 SCADA sâu** (mới 2026-12-25) | Uy tín với dân tự động hoá · nói được tiếng của họ khi tích hợp · JD SCADA/HMI ở Việt Nam | ~6 + 3 tuần |
 | **I** | **Server tại xưởng** (mới 2026-12-25, chi tiết bên dưới): **Linux server** và **Windows Server** dựng từ đầu — làm tay trước, tự động hoá sau (Ansible, PowerShell) | Lỗ **"chỉ biết chạy trên Pi và laptop"** · nhà máy không cho dữ liệu ra ngoài nên server đặt ngay trong xưởng | ~6 + 6 tuần |
+| **J** | **Bản vẽ kỹ thuật** (mới 2026-12-26, chi tiết bên dưới): **bản vẽ điện công nghiệp** (đọc và tự lập bộ bản vẽ), **P&ID**, **bản vẽ cơ khí**, **AutoCAD** và CAD 3D | Dân IT gần như không ai đọc được bản vẽ điện · đọc được là nói chuyện thẳng với kỹ sư điện, cơ khí | ~6 tuần |
 | **H** | **Lý thuyết điều khiển** (mới 2026-12-15, chi tiết bên dưới): mô hình hoá, hàm truyền, **PID**, ổn định, điều khiển rời rạc trên vi điều khiển | Lỗ **"không có chữ PID nào trong cả lộ trình"** · nền cho robot (Chặng 3) và Scientific ML (Chặng 4) | ~4 tuần |
 | **G** | **Ba nhánh rẽ theo ngành** (chi tiết bên dưới) | Tuỳ ngành | tuỳ |
 
@@ -89,8 +90,8 @@ Chặng 2 có hai phần: **ba dự án bắt buộc** (hướng nghề nào cũ
 | # | Dự án | Khối gộp vào | Mảng mới | Thời lượng |
 |---|---|---|---|---|
 | **Q1** | **Nút STM32 viết từ thanh ghi** | C, nền kiến trúc + hợp ngữ, A, (G1) | Mạch điện, logic analyzer, bare-metal | ~11 tuần |
-| **Q2** | **Model kiểm lỗi của riêng bạn** | F — **F8 đưa lên đầu** | Dữ liệu, ML từ gốc | ~13 tuần |
-| **Q3** | **Băng chuyền mini có PID và PLC** | H, D1–D4, (G3) | Lý thuyết điều khiển, PLC | ~10 tuần |
+| **Q2** | **Model kiểm lỗi của riêng bạn** | F — **F8 đưa lên đầu**, J4–J5 | Dữ liệu, ML từ gốc, bản vẽ cơ khí | ~15 tuần |
+| **Q3** | **Băng chuyền mini có PID và PLC** | H, D1–D4, J1–J3, (G3) | Lý thuyết điều khiển, PLC, bản vẽ điện | ~13 tuần |
 | **Q4** | **Gateway công nghiệp đóng gói hoàn chỉnh** | B, E1, (G2) | Embedded Linux thật, AWS IoT | ~9 tuần |
 
 **Mỗi dự án chọn ứng với một hướng nghề — chọn 2–3 theo JD đang gọi bạn:**
@@ -152,17 +153,19 @@ Một thứ tự hợp lệ nếu làm hết: **Q5 → Q1 → Q6 → Q2 → Q3 �
 
 **Vì sao F8 lên đầu:** có bộ ảnh của riêng mình trước thì mọi bài "tự code từ gốc" khô khan đều có dữ liệu thật để chạy, thay vì dataset tải về.
 
-**Mốc gợi ý:** F8 (chụp, gán nhãn box/mask, chia tập theo lô) → fine-tune YOLO, cắm vào hệ → F1 (gradient descent tay) → F2–F3 (model cổ điển trên đặc trưng trích từ ảnh của bạn, đánh giá đúng cách) → F4 → F5 (MLP NumPy) → F6–F7 (CNN tự viết, MobileNet) → so CNN tự viết với YOLO fine-tune.
+**Mốc gợi ý:** J4–J5 đồ gá camera và hộp chiếu sáng (chụp ảnh ổn định trước khi gom dataset) → F8 (chụp, gán nhãn box/mask, chia tập theo lô) → fine-tune YOLO, cắm vào hệ → F1 (gradient descent tay) → F2–F3 (model cổ điển trên đặc trưng trích từ ảnh của bạn, đánh giá đúng cách) → F4 → F5 (MLP NumPy) → F6–F7 (CNN tự viết, MobileNet) → so CNN tự viết với YOLO fine-tune.
 
-**Xong khi:** model fine-tune chạy trong hệ thật, tốt hơn model gốc trên tập test chia theo lô; giải thích được bằng số vì sao CNN tự viết thua hoặc thắng — và đạt tiêu chí của F1–F8.
+**Xong khi:** model fine-tune chạy trong hệ thật, tốt hơn model gốc trên tập test chia theo lô; giải thích được bằng số vì sao CNN tự viết thua hoặc thắng — và đạt tiêu chí của F1–F8, J4–J5.
 
 ### Q3 — Băng chuyền mini có PID và PLC
 
 **Hệ:** động cơ có encoder giữ tốc độ bằng PID (H). CODESYS trên Pi đóng vai PLC điều khiển trình tự máy theo PackML (D). Ignition làm SCADA có cảnh báo. Nút dừng khẩn đi đúng đường an toàn (G3). Hệ vision từ Chặng 1 cắm vào băng chuyền này.
 
-**Mốc gợi ý:** H1–H3 trong mô phỏng → H4 PID động cơ thật → D1–D2 CODESYS, ladder, Structured Text, PackML → D3 nối CODESYS vào SCADA đã dựng ở Q6 → **D3b panel HMI Weintek bằng giả lập** → D4 ISA-95 → dừng khẩn theo G3.
+**Mốc gợi ý:** J1 đọc bản vẽ điện của một máy thật → J2 **lập bộ bản vẽ điện cho băng chuyền mini trước khi đấu dây** → H1–H3 trong mô phỏng → H4 PID động cơ thật → D1–D2 CODESYS, ladder, Structured Text, PackML → D3 nối CODESYS vào SCADA đã dựng ở Q6 → **D3b panel HMI Weintek bằng giả lập** → D4 ISA-95 → J3 P&ID cho vòng PID → dừng khẩn theo G3 → cập nhật bản vẽ thành bản hoàn công (as-built).
 
-**Xong khi:** bóp trục động cơ, tốc độ giữ được; PLC mềm điều khiển trình tự, SCADA báo cảnh báo đúng; giải thích được vì sao dừng khẩn không đi qua PLC thường — và đạt tiêu chí của khối H, D.
+**Xong khi:** bóp trục động cơ, tốc độ giữ được; PLC mềm điều khiển trình tự, SCADA báo cảnh báo đúng; giải thích được vì sao dừng khẩn không đi qua PLC thường — và đạt tiêu chí của khối H, D, J1–J3.
+
+**Không chọn Q2 lẫn Q3?** Khối J vẫn không bỏ: làm riêng J1 và J4 (đọc bản vẽ điện và cơ khí, ~2 tuần) xen vào giữa các dự án khác.
 
 *Q3 là bản nháp của khối P ở Chặng 3: tới đó chỉ cần thay CODESYS bằng PLC thật, băng chuyền mini bằng băng chuyền thật.*
 
@@ -326,6 +329,37 @@ Dùng công cụ tự động ngay từ đầu thì khi nó lỗi, bạn không 
 **Không đụng ở khối I:** Exchange, SCCM, Azure AD/Entra chuyên sâu, ảo hoá doanh nghiệp (VMware, Proxmox cụm nhiều máy), SAN/NAS doanh nghiệp, chứng chỉ quản trị hệ thống. Mức nhắm tới là **quản trị server cho một xưởng nhỏ**, không phải trung tâm dữ liệu.
 
 **Phần cứng:** một máy tính cũ hoặc mini PC (RAM ≥ 16GB để chạy được cả máy ảo Windows Server). Laptop hiện tại tạm dùng được cho phần Windows nếu bật Hyper-V.
+
+---
+
+# Khối J — Bản vẽ kỹ thuật (mới, ngày 2026-12-26)
+
+*Lý do thêm: một buổi phỏng vấn thật đã hỏi tới. Dân IT gần như không ai đọc được bản vẽ điện, trong khi mọi máy trong nhà máy đều đi kèm một bộ bản vẽ — muốn biết cảm biến đấu vào chân nào của PLC, tín hiệu lấy ở đâu, gắn camera vào chỗ nào, đều phải mở bản vẽ. Đọc được là nói chuyện thẳng với kỹ sư điện và cơ khí, không cần người phiên dịch.*
+
+**Mức nhắm tới — sâu nhất mà vẫn trong vai người bắc cầu:** **đọc thành thạo bản vẽ của người khác**, và **tự lập được bộ bản vẽ đầy đủ cho chính hệ của mình** (đủ để thợ đấu dây hoặc xưởng cơ khí làm theo mà không cần hỏi). Sâu hơn nữa là sang nghề kỹ sư thiết kế điện hoặc thiết kế máy — xem mục "Không đụng".
+
+## Phần điện (Q3)
+
+| | Nội dung | Thời lượng |
+|---|---|---|
+| **J1** | **Đọc bản vẽ điện công nghiệp:** ký hiệu **IEC 60617** (và nhận ra kiểu Mỹ ANSI/NEMA, kiểu Nhật JIS khi gặp) · **cấu trúc một bộ bản vẽ**: trang bìa, mục lục, cấp nguồn, **mạch động lực**, **mạch điều khiển**, I/O PLC, đấu nối cầu đấu, bố trí tủ, danh sách cáp, BOM · **tham chiếu chéo** giữa các trang (cuộn hút relay ở trang 5, tiếp điểm ở trang 12) · đánh số dây · **định danh thiết bị theo IEC 81346** (`=A1+K1-K3`) · đọc mạch tự giữ, khởi động sao–tam giác, đảo chiều động cơ, mạch dừng khẩn · **ladder sinh ra từ chính sơ đồ relay** — đọc được cái này thì ladder ở D1 tự nhiên hiểu. **Bài tập:** lấy một bộ bản vẽ máy thật (bản mẫu của hãng, tài liệu máy cũ), **truy một tín hiệu từ cảm biến ngoài hiện trường tới tận ô nhớ trong PLC** | ~1.5 tuần |
+| **J2** | **Lập bộ bản vẽ điện cho băng chuyền mini:** cấp nguồn 24V (bộ nguồn, cầu chì, CB), động cơ và driver, cảm biến, **mạch dừng khẩn đi ngoài PLC** (nối G3), I/O của CODESYS, cầu đấu, BOM · chọn tiết diện dây, cầu chì ở mức cơ bản và **ghi lý do chọn** · vẽ **trước khi đấu**, đấu xong **cập nhật thành bản hoàn công** · công cụ: **QElectroTech** (miễn phí) để làm hằng ngày; thử **EPLAN** (bản Education nếu đủ điều kiện) hoặc **AutoCAD Electrical** (bản dùng thử 30 ngày) cho biết — hai cái tên này là cái JD hay ghi | ~2 tuần |
+| **J3** | **P&ID và ký hiệu đo lường ISA-5.1:** đọc mã thiết bị (`TT-101` cảm biến nhiệt, `FIC-201` bộ điều khiển lưu lượng, `PV` van) · **vòng điều khiển trên P&ID** — chính là vòng PID của khối H vẽ theo kiểu nhà máy · loop diagram · đọc P&ID một nhà máy nước hoặc thực phẩm mẫu · vẽ P&ID cho hệ nhiệt hoặc bồn giả lập của bạn | ~1 tuần |
+
+## Phần cơ khí (Q2)
+
+| | Nội dung | Thời lượng |
+|---|---|---|
+| **J4** | **Đọc bản vẽ cơ khí:** hình chiếu, **góc chiếu thứ nhất (Việt Nam, châu Âu, TCVN/ISO) và góc chiếu thứ ba (Mỹ)** — nhầm hai cái là lắp ngược · mặt cắt, hình trích · kích thước, **dung sai và lắp ghép** (`Ø10 H7/g6` nghĩa là gì) · độ nhám bề mặt · **GD&T cơ bản** (độ phẳng, độ vuông góc, vị trí) · bản vẽ lắp và bảng kê chi tiết · **bài tập:** đọc bản vẽ lắp một cụm băng chuyền, chỉ ra chỗ gắn cảm biến và camera | ~1 tuần |
+| **J5** | **AutoCAD và CAD 3D:** **AutoCAD 2D** — lệnh cơ bản, layer, block, kích thước, **in đúng tỉ lệ**, mở và đánh dấu sửa (markup) file DWG khách gửi; luyện bằng bản dùng thử, hằng ngày dùng LibreCAD hoặc DraftSight cho đỡ tốn license · **CAD 3D** bằng **Fusion 360** (cá nhân miễn phí) hoặc FreeCAD — vẽ **đồ gá camera và hộp chiếu sáng** cho bài toán kiểm lỗi, xuất bản vẽ 2D có kích thước và dung sai, in 3D hoặc thuê cắt CNC/mica · nâng cấp từ đồ gá ở P5 | ~1.5 tuần |
+
+**Không đụng ở khối J:** thiết kế tủ điện làm nghề, tính ngắn mạch và phối hợp bảo vệ theo tiêu chuẩn, thiết kế cấp điện nhà xưởng, thi công đi dây hiện trường; thiết kế máy cơ khí (tính bền, động học cơ cấu, chọn vật liệu). Đó là nghề của kỹ sư điện và kỹ sư cơ khí — bạn đọc được bản vẽ của họ và vẽ đúng phần của mình, **không thay họ**.
+
+**Xong khi (J):**
+- Truy được một tín hiệu bất kỳ trong một bộ bản vẽ máy lạ, từ cảm biến tới PLC, **dưới 10 phút**
+- Bộ bản vẽ băng chuyền mini đủ để **một người khác đấu lại từ đầu** mà không hỏi bạn câu nào; bản hoàn công khớp với thực tế
+- Đọc một P&ID mẫu và nói được mỗi vòng điều khiển đo gì, điều khiển cái gì, bằng thiết bị nào
+- Bản vẽ đồ gá đủ để xưởng cơ khí gia công đúng; gá xong, camera đúng vị trí đã tính
 
 ---
 

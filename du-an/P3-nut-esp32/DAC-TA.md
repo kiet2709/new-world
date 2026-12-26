@@ -1,6 +1,6 @@
 # P3 — Thêm nút ESP32
 
-> Chặng 1 · Dự án 3/6 · Mảng mới: **ESP32-S3, FreeRTOS, MQTT, Modbus** · Ước lượng ~4–5 tuần
+> Chặng 1 · Dự án 3/6 · Mảng mới: **ESP32-S3, FreeRTOS, MQTT, Modbus** (+ bản vẽ đấu nối) · Ước lượng ~4–5 tuần + 3 ngày
 > Đầu vào: hệ của P2 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
@@ -24,6 +24,7 @@ Pi của P2 thành trung tâm. ESP32 đóng vai **"thiết bị kiểu máy"**. 
 5. **Modbus.** ESP32 làm Modbus TCP slave, rồi Modbus RTU qua RS485.
 6. **Gateway.** Tag map, chiến lược polling, lưu Postgres, dashboard Grafana.
 7. **OPC UA và compose.** OPC UA ở mặt bắc gateway; cả hệ dựng bằng một lệnh compose.
+8. **Bản vẽ của chính hệ** *(thêm 2026-12-26, ~3 ngày)*: vẽ sơ đồ đấu nối ESP32, cảm biến, RS485, relay, nguồn bằng **QElectroTech** (miễn phí) theo **ký hiệu IEC 60617** — có đánh số dây, đánh số cầu đấu, ghi màu dây, và một **danh sách I/O** (chân nào, tín hiệu gì, dải đo, đơn vị). Đây là bản vẽ điện công nghiệp đầu tiên; đọc và lập bản vẽ đầy đủ để dành cho khối J ở Chặng 2.
 
 ## Đặc tả nghiệm thu
 
@@ -45,6 +46,11 @@ Pi của P2 thành trung tâm. ESP32 đóng vai **"thiết bị kiểu máy"**. 
 - [ ] Poll qua dây RS485 thật; cố tình sai baudrate → nhận ra triệu chứng; giải thích được vì sao RTU nhạy timing còn TCP thì không
 - [ ] Tag map đủ để **người khác** viết gateway mà không cần hỏi bạn
 - [ ] UaExpert duyệt được cây thiết bị và đọc giá trị realtime; giải thích được tag Modbus "40001" trở thành cái gì trong OPC UA
+
+**Bản vẽ:**
+- [ ] Tháo hết dây, **đấu lại chỉ nhìn bản vẽ** — hệ chạy ngay lần đầu
+- [ ] Đưa bản vẽ cho một người khác: họ chỉ ra được dây số mấy nối chân nào, không cần hỏi bạn
+- [ ] Danh sách I/O khớp với tag map của gateway, từng dòng một
 
 ## Phá thử
 
