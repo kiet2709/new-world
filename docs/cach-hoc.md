@@ -5,6 +5,8 @@
 
 > **Đổi ngày 2026-12-25.** Giao thức cũ là "tự làm 60–90 phút không AI trước, rồi mới hỏi", mỗi bài 4–6 giờ. Chạy thử bài 00–01 thấy chậm và không hợp: bài 01 mất 5 giờ cho vài khái niệm. Giao thức mới dưới đây do bạn chọn: **xem làm mẫu trước, hỏi cho thông, rồi tự làm lại**.
 
+> **Chỉnh ngày 2026-12-26 — bạn chọn phần nào tự viết lại.** Các bước giữ nguyên, Claude vẫn làm mẫu **toàn bộ**. Cái đổi: ở bước 4–5, **bạn quyết định phần nào tự viết lại**, phần nào chỉ cần đọc hiểu và kiểm tra. Lý do: chỉ bạn biết mình yếu chỗ nào — có khi phần lõi đã nắm thì không cần viết lại, còn phần phụ lại chưa biết và muốn tìm hiểu. AI viết nhanh hơn và tốt hơn; cái cần giữ là **hiểu và kiểm soát được**, không phải gõ từng chữ.
+
 ---
 
 ## Vibe code là gì — định nghĩa dùng trong repo này
@@ -13,7 +15,7 @@
 
 **Không phải vibe code** = xem một ví dụ làm mẫu hoàn chỉnh, hỏi cho tới khi giải thích được bằng lời của mình, rồi **tự làm lại mà không nhìn**.
 
-Ranh giới nằm ở bước tự làm lại. Bỏ bước đó thì giao thức này trượt thành vibe code ngay.
+Ranh giới nằm ở chỗ **hiểu và kiểm soát được**: phần nào bạn chọn không tự viết lại thì vẫn phải giải thích được từng dòng, và vẫn phải qua bước 6 (Claude phá, bạn gỡ). Bỏ cả hai thì giao thức này trượt thành vibe code ngay.
 
 ---
 
@@ -47,11 +49,15 @@ Bạn hỏi cho tới khi **giải thích lại được bằng lời của mìn
 
 ### Bước 4 — Làm lại bài mẫu, không nhìn
 
-Tự làm lại **đúng bài mẫu**, không mở bản của Claude. Làm **nhanh và gọn** — mục đích chỉ là kiểm tra bạn đã nắm cái vừa xem chưa. Chỗ nào quên là chỗ chưa hiểu thật: quay lại bước 3 ngay, khi còn nhớ.
+**Bạn chọn phần nào làm lại.** Trước bước này, nói ra một câu: *"phần A, B tôi tự viết lại; phần C tôi chỉ đọc hiểu, vì ..."*. Nếu câu hỏi kiểm tra ở bước 3 lộ ra chỗ bạn hiểu lệch, Claude sẽ **gợi ý** thêm phần đó vào danh sách — nhưng quyết định vẫn là của bạn.
+
+Với phần đã chọn: tự làm lại **đúng bài mẫu**, không mở bản của Claude. Làm **nhanh và gọn** — mục đích chỉ là kiểm tra bạn đã nắm cái vừa xem chưa. Chỗ nào quên là chỗ chưa hiểu thật: quay lại bước 3 ngay, khi còn nhớ.
 
 ### Bước 5 — Làm đề biến thể
 
 Claude đưa một đề **hơi khác** bài mẫu: thêm một ràng buộc, đổi một chi tiết. Không chép theo trí nhớ được; phải hiểu mới làm được.
+
+Phần nào bạn chọn tự viết thì tự viết. Phần còn lại có thể để AI viết — nhưng bạn **giải thích được từng dòng** và **tự nghĩ cách thử cho nó hỏng**.
 
 Bước 4 kiểm tra **nắm được cái vừa xem**. Bước 5 kiểm tra **áp dụng được vào tình huống mới**. Tách hai bước ra thì khi sai, bạn biết mình sai vì loại nào. Dồn phần lớn công sức vào bước này.
 
@@ -70,9 +76,9 @@ Ba mươi phút phá hoại dạy nhiều hơn ba giờ làm cho nó chạy. Và
 
 ### Bước 7 — Đóng sổ
 
-Nhật ký **3–5 dòng** cho mốc, ghi vào `du-an/PN-.../NHAT-KY.md`: đoán gì, thật ra thế nào, số đo thật, câu còn chưa trả lời được. Rồi **bạn tự commit**.
+Nhật ký **3–5 dòng** cho mốc, ghi vào `du-an/PN-.../NHAT-KY.md`: đoán gì, thật ra thế nào, số đo thật, câu còn chưa trả lời được, và **phần nào tự viết lại, phần nào chỉ đọc hiểu**. Rồi **bạn tự commit**.
 
-**Quy tắc cứng:** chưa qua bước 4 và 5 thì mốc **chưa xong**, dù đã hiểu cảm giác tới đâu. Không commit = chưa xong.
+**Quy tắc cứng:** chưa qua bước 4–5 với **phần bạn đã chọn**, và chưa qua bước 6, thì mốc **chưa xong**, dù đã hiểu cảm giác tới đâu. Không commit = chưa xong.
 
 ---
 
@@ -99,7 +105,7 @@ Làm mẫu trước hiệu quả nhất khi mảng **còn mới**. Càng vững 
 **5. Người review, không sửa hộ**
 > *"Đọc code tôi vừa viết. Chỉ ra chỗ sai và chỗ dở, giải thích vì sao. KHÔNG viết code sửa."*
 
-Vai 1 là vai duy nhất Claude viết code cho bạn — và nó luôn đi kèm bước 4–5, nơi bạn tự viết lại.
+Vai 1 là vai Claude viết code đầy đủ cho bạn — và nó luôn đi kèm bước 4–6: bạn tự viết lại phần đã chọn, giải thích được phần còn lại, và gỡ được lỗi Claude cài vào.
 
 ---
 

@@ -14,6 +14,14 @@
 
 **Combo hiếm của bạn:** phần mềm + chạm được thiết bị + hiểu sản xuất/kho. Đa số dân phần mềm ngại phần cứng; đa số dân phần cứng yếu phần mềm. Bạn đứng được cả hai.
 
+> ### Sửa ngày 2026-12-26 — thêm mục tiêu ra nước ngoài và chuyên môn nghiên cứu
+>
+> Bổ sung thông tin: sắp xong thạc sĩ khoa học máy tính, đã có bài báo về **distillation cho phát hiện bất thường** và triển khai lên edge. Mục tiêu mới: **ra nước ngoài trong 12–18 tháng** bằng tiến sĩ có tài trợ hoặc việc làm — Nhật ưu tiên, nước nào nhận cũng đi. Lâu dài: lương cao, tích luỹ tiền và quan hệ, rồi ra làm riêng.
+>
+> Căn cước **không đổi, chỉ được gọi tên rõ hơn**: người bắc cầu IT↔OT có **chuyên môn sâu là efficient AI cho edge công nghiệp** — phát hiện bất thường từ 2D lên 3D, TinyML trên vi điều khiển, multi-view geometry. Lộ trình phần cứng không phải đổi hướng; nó là **nền vật lý cho đúng chuyên môn đã có**: thí nghiệm chạy trên dây chuyền thật thay vì chỉ trên dataset tải về.
+>
+> Chi tiết và mốc thời gian: **[NHANH-NGHIEN-CUU.md](NHANH-NGHIEN-CUU.md)**. Nhánh đó chạy song song với các chặng, và thắng khi tranh giờ.
+
 ---
 
 ## 1. Nguyên tắc xuyên suốt (dùng để tự ra quyết định)

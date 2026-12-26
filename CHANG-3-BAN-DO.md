@@ -77,6 +77,8 @@ Ba dự án, và cả ba nâng cấp **cùng một băng chuyền**. Câu chuy�
 
 **S3 — Robot gắp bằng thị giác 3D.** Thay cần gạt bằng cánh tay robot. Camera chiều sâu hoặc laser line tìm vị trí 3D của vật lỗi; hiệu chuẩn tay–mắt; robot gắp vật ra khỏi băng chuyền. Mốc đầu tiên là phần toán (SVD, hình học xạ ảnh, SO(3)/SE(3)). **Xong khi:** đạt tiêu chí của mục "Robot ở mức tích hợp" trong khối V, kèm một báo cáo kỹ thuật.
 
+> **Sửa ngày 2026-12-26:** một phần S2 (TinyML trên MCU) và phần 3D của S3 / khối V **đã được kéo lên sớm** thành mốc N2, N3 của [NHANH-NGHIEN-CUU.md](NHANH-NGHIEN-CUU.md). Tới Chặng 3, S2 và S3 làm tiếp từ chỗ đó, không bắt đầu lại.
+
 **Khối R không thành dự án riêng** — nó là cách làm S2 và S3. Mỗi dự án kết thúc bằng **một báo cáo kỹ thuật kiểu paper**: câu hỏi nghiên cứu, baseline tái lập được, số đo, và chỗ phương pháp thất bại. Cuối chặng có hai bản — đủ làm hồ sơ nếu đi đường PhD.
 
 **Hai điều khác Chặng 1 và 2:**

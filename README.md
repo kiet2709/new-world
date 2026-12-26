@@ -8,6 +8,7 @@ Repo học tập và là **artifact cuối cùng**: camera → Pi (OpenCV/AI) �
 |---|---|---|
 | [lo-trinh-hoc-nhung-edge-ai.md](lo-trinh-hoc-nhung-edge-ai.md) | **La bàn** — tại sao đi hướng này, nguyên tắc tự quyết | Khi phân vân ngã rẽ, khi mất động lực |
 | [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) | **Bản đồ Chặng 1** — 6 dự án P1–P6; đặc tả từng dự án nằm trong `du-an/` | Mỗi lần bắt đầu một dự án |
+| [NHANH-NGHIEN-CUU.md](NHANH-NGHIEN-CUU.md) | **Nhánh nghiên cứu và hành trang ra nước ngoài** — 3 trục (phát hiện bất thường 2D→3D, TinyML trên MCU, multi-view geometry), mốc N0–N4, ngôn ngữ, lịch 18 tháng | **Chạy song song từ bây giờ**; thắng khi tranh giờ với các chặng |
 | [docs/cach-hoc.md](docs/cach-hoc.md) | **Giao thức học** — vòng lặp một buổi, cách dùng AI | Trước bài đầu tiên, đọc lại mỗi khi thấy trôi |
 | [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) | **Bản đồ Chặng 2** — 3 dự án bắt buộc (server Linux, server Windows + SCADA, cloud + CI/CD) và chọn 2–3 trong 4 dự án theo hướng nghề | **Khi sắp xong Chặng 1, không phải trước đó** |
 | [CHANG-3-BAN-DO.md](CHANG-3-BAN-DO.md) | **Bản đồ Chặng 3** — chuyên gia và đường nghiên cứu: TinyML, 3D vision, PLC/HMI | **Khi sắp xong Chặng 2** |
