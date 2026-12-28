@@ -41,7 +41,7 @@ Kể cả đoán sai — **nhất là khi đoán sai**. Khoảng cách giữa c�
 
 ### Bước 2 — Claude làm mẫu
 
-Code thật, **chạy thật**, giải thích từng dòng: dòng này làm gì, bỏ đi thì hỏng thế nào. Bản mẫu nằm trong thư mục riêng (`du-an/he-thong/mau/`, chia theo phần), tách khỏi phần bạn tự làm.
+Code thật, **chạy thật**, giải thích từng dòng: dòng này làm gì, bỏ đi thì hỏng thế nào. Bản mẫu nằm trong thư mục riêng (`du-an/he-thong/mau/`, mỗi nấc một thư mục trọn vẹn), tách khỏi phần bạn tự làm.
 
 ### Bước 3 — Hỏi qua hỏi lại
 

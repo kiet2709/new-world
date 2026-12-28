@@ -13,11 +13,11 @@ cảm biến giả (Python) ──MQTT──▶ Mosquitto ──▶ service ghi 
 
 Mọi thành phần chạy trong Docker, dựng bằng **một lệnh** `docker compose up`. Không cần phần cứng.
 
-## Bốn phần
+## Nội dung
 
-Mỗi phần **kết thúc bằng một hệ chạy được, lớn hơn phần trước**. Git dùng từ phần 1: mỗi phần làm trên một nhánh riêng, xong thì merge.
+**Sửa 2026-12-28:** không chia phần nữa. Bản mẫu làm trọn cả P1 một lượt ở [mau/p1/](../mau/p1/) (đọc `GHI-CHU.md` trong đó trước), bạn học một lần. Bảng dưới chỉ để biết P1 gồm những mảng gì.
 
-| # | Phần | Hệ chạy được khi xong | Học | Ước lượng |
+| # | Mảng | Hệ chạy được khi có mảng này | Học | Ước lượng (nếu tự làm từ đầu) |
 |---|---|---|---|---|
 | **1** | **Một cảm biến trong một container** | Cảm biến giả chạy trong Docker, ghi dữ liệu ra file; xoá container, dữ liệu vẫn còn | Dockerfile, layer cache, kích thước image, volume và bind mount, `logging` | ~3–4 buổi |
 | **2** | **Ba service nói chuyện với nhau** | Cảm biến → Mosquitto → service ghi dữ liệu, dựng bằng một lệnh compose; qua được các bài phá thử | Compose, mạng giữa container, MQTT ở mức công cụ (lý thuyết để P3), service chịu lỗi | ~3–4 buổi |

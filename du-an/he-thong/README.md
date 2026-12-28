@@ -38,8 +38,8 @@ he-thong/
 ├── README.md            # file này
 ├── dac-ta/              # đặc tả sáu nấc: hệ cần dựng, mốc, tiêu chí nghiệm thu
 ├── NHAT-KY.md           # BẠN viết, vài dòng mỗi mốc
-├── mau/                 # code Claude làm mẫu, chia theo phần: p1-phan-1/, p1-phan-2/…
-├── docker-compose.yml   # dựng cả hệ bằng một lệnh (có từ P1 phần 2)
+├── mau/                 # code Claude làm mẫu, mỗi nấc trọn một thư mục: p1/, p2/…
+├── docker-compose.yml   # dựng cả hệ bằng một lệnh (có từ P1)
 └── ...                  # code của hệ, mỗi service một thư mục con, mọc dần theo nấc
 ```
 

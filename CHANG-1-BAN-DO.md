@@ -59,7 +59,7 @@ new_world/
 ├── du-an/he-thong/      # MỘT thư mục cho toàn bộ hệ Chặng 1 (xem README trong đó)
 │   ├── dac-ta/          #   đặc tả sáu nấc P1–P6: hệ cần dựng, mốc, tiêu chí nghiệm thu
 │   ├── NHAT-KY.md       #   BẠN viết — vài dòng mỗi mốc
-│   ├── mau/             #   code Claude làm mẫu, chia theo phần (p1-phan-1/…)
+│   ├── mau/             #   code Claude làm mẫu, mỗi nấc một thư mục (p1/, p2/…)
 │   └── ...              #   code, Dockerfile, docker-compose.yml, dữ liệu của hệ
 └── docs/                # cách học, từ vựng, điện tử tối thiểu, tài liệu bạn tự viết
 ```
