@@ -1,13 +1,13 @@
 # P2 — Lên phần cứng thật
 
-> Chặng 1 · Dự án 2/6 · Mảng mới: **C++, Raspberry Pi, Linux nhúng** · Ước lượng ~4–5 tuần
-> Đầu vào: hệ của P1 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+> Chặng 1 · Nấc 2/6 của hệ thống · Mảng mới: **C++, Raspberry Pi, Linux nhúng** · Ước lượng ~4–5 tuần
+> Đầu vào: hệ ở nấc P1 (tag `v0.1`) · Cách làm mỗi mốc: [docs/cach-hoc.md](../../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
 
 Đúng hệ P1, nhưng **cảm biến giả thay bằng cảm biến I2C thật trên Pi**, cả stack chạy trên Pi như một dịch vụ tự phục hồi, phần đọc cảm biến có bản C++.
 
-**Phần cứng:** Raspberry Pi, một cảm biến I2C (ví dụ nhiệt/ẩm), nút bấm + LED, dây cắm. Đọc mục "7 quy tắc" trong [docs/dien-tu-toi-thieu.md](../../docs/dien-tu-toi-thieu.md) **trước khi cắm dây**.
+**Phần cứng:** Raspberry Pi, một cảm biến I2C (ví dụ nhiệt/ẩm), nút bấm + LED, dây cắm. Đọc mục "7 quy tắc" trong [docs/dien-tu-toi-thieu.md](../../../docs/dien-tu-toi-thieu.md) **trước khi cắm dây**.
 
 ## Mốc
 
@@ -43,4 +43,4 @@
 - Rút dây I2C khi đang đọc. Cắm ngược dây (sau khi đã chắc không cháy — xem 7 quy tắc).
 - Đầy thẻ nhớ. Mất mạng khi đang đẩy dữ liệu.
 
-*P2 là dự án lớn nhất Chặng 1. Thấy dài thì tách: P2a (C++ trên PC, mốc 1) và P2b (Pi, mốc 2–7).*
+*P2 là nấc lớn nhất Chặng 1. Thấy dài thì tách: P2a (C++ trên PC, mốc 1) và P2b (Pi, mốc 2–7).*

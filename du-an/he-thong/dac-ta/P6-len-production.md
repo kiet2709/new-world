@@ -1,7 +1,7 @@
 # P6 — Lên production
 
-> Chặng 1 · Dự án 6/6 · Mảng mới: **C++ nâng cao, hardening, CI** · Ước lượng ~3 tuần
-> Đầu vào: toàn bộ hệ P1–P5 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+> Chặng 1 · Nấc 6/6 của hệ thống · Mảng mới: **C++ nâng cao, hardening, CI** · Ước lượng ~3 tuần
+> Đầu vào: hệ ở nấc P5 (tag `v0.5`) · Cách làm mỗi mốc: [docs/cach-hoc.md](../../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
 
@@ -40,4 +40,4 @@ Không thêm thành phần mới. Biến toàn bộ hệ P1–P5 từ **"demo ch
 
 ## Đầu ra Chặng 1
 
-Khi P6 xong, toàn bộ "Đầu ra Chặng 1" trong [CHANG-1-BAN-DO.md](../../CHANG-1-BAN-DO.md) phải đúng. Lúc đó: **vẽ lại sơ đồ hệ thống bằng tay, không nhìn tài liệu**, rồi so với bức vẽ đầu tiên (commit `b89f27a`, lấy lại bằng `git show b89f27a:lessons/00-buc-tranh-tong-the/lession0.drawio.png > ve-lan-1.png`).
+Khi P6 xong, toàn bộ "Đầu ra Chặng 1" trong [CHANG-1-BAN-DO.md](../../../CHANG-1-BAN-DO.md) phải đúng. Lúc đó: **vẽ lại sơ đồ hệ thống bằng tay, không nhìn tài liệu**, rồi so với bức vẽ đầu tiên (commit `b89f27a`, lấy lại bằng `git show b89f27a:lessons/00-buc-tranh-tong-the/lession0.drawio.png > ve-lan-1.png`).

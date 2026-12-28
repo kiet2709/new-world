@@ -1,7 +1,7 @@
 # P4 — HMI điều khiển
 
-> Chặng 1 · Dự án 4/6 · Mảng mới: **C#, Blazor, WPF** (+ nếm thử PLC, tuỳ chọn) · Ước lượng ~4 tuần (+2–3 ngày nếu làm mốc 7)
-> Đầu vào: hệ của P3 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+> Chặng 1 · Nấc 4/6 của hệ thống · Mảng mới: **C#, Blazor, WPF** (+ nếm thử PLC, tuỳ chọn) · Ước lượng ~4 tuần (+2–3 ngày nếu làm mốc 7)
+> Đầu vào: hệ ở nấc P3 (tag `v0.3`) · Cách làm mỗi mốc: [docs/cach-hoc.md](../../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
 

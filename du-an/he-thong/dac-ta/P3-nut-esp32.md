@@ -1,7 +1,7 @@
 # P3 — Thêm nút ESP32
 
-> Chặng 1 · Dự án 3/6 · Mảng mới: **ESP32-S3, FreeRTOS, MQTT, Modbus** (+ bản vẽ đấu nối) · Ước lượng ~4–5 tuần + 3 ngày
-> Đầu vào: hệ của P2 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+> Chặng 1 · Nấc 3/6 của hệ thống · Mảng mới: **ESP32-S3, FreeRTOS, MQTT, Modbus** (+ bản vẽ đấu nối) · Ước lượng ~4–5 tuần + 3 ngày
+> Đầu vào: hệ ở nấc P2 (tag `v0.2`) · Cách làm mỗi mốc: [docs/cach-hoc.md](../../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
 
@@ -29,7 +29,7 @@ Pi của P2 thành trung tâm. ESP32 đóng vai **"thiết bị kiểu máy"**. 
 ## Đặc tả nghiệm thu
 
 **Hệ chạy:**
-- [ ] Một lệnh `docker compose up -d` **trong thư mục P3** dựng cả hệ; `docker kill` bất kỳ service nào → hệ tự hồi phục trong 30 giây
+- [ ] Một lệnh `docker compose up -d` **trong thư mục `du-an/he-thong/`** dựng cả hệ; `docker kill` bất kỳ service nào → hệ tự hồi phục trong 30 giây
 - [ ] Chạy liên tục 24 giờ → biểu đồ Grafana liền mạch; tắt DB 10 phút → dữ liệu vẫn về đủ sau khi bật lại
 
 **ESP32:**

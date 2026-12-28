@@ -7,7 +7,7 @@ Repo học tập và là **artifact cuối cùng**: camera → Pi (OpenCV/AI) �
 | File | Vai trò | Khi nào đọc |
 |---|---|---|
 | [lo-trinh-hoc-nhung-edge-ai.md](lo-trinh-hoc-nhung-edge-ai.md) | **La bàn** — tại sao đi hướng này, nguyên tắc tự quyết | Khi phân vân ngã rẽ, khi mất động lực |
-| [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) | **Bản đồ Chặng 1** — 6 dự án P1–P6; đặc tả từng dự án nằm trong `du-an/` | Mỗi lần bắt đầu một dự án |
+| [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) | **Bản đồ Chặng 1** — một hệ, sáu nấc P1–P6; code và đặc tả nằm trong `du-an/he-thong/` | Mỗi lần bắt đầu một nấc |
 | [NHANH-NGHIEN-CUU.md](NHANH-NGHIEN-CUU.md) | **Nhánh nghiên cứu và hành trang ra nước ngoài** — 3 trục (phát hiện bất thường 2D→3D, TinyML trên MCU, multi-view geometry), mốc N0–N4, ngôn ngữ, lịch 18 tháng | **Chạy song song từ bây giờ**; thắng khi tranh giờ với các chặng |
 | [docs/cach-hoc.md](docs/cach-hoc.md) | **Giao thức học** — vòng lặp một buổi, cách dùng AI | Trước bài đầu tiên, đọc lại mỗi khi thấy trôi |
 | [CHANG-2-BAN-DO.md](CHANG-2-BAN-DO.md) | **Bản đồ Chặng 2** — 3 dự án bắt buộc (server Linux, server Windows + SCADA, cloud + CI/CD) và chọn 2–3 trong 4 dự án theo hướng nghề | **Khi sắp xong Chặng 1, không phải trước đó** |
@@ -45,11 +45,11 @@ Yêu cầu duy nhất trên máy Windows: **Docker Desktop + Git**. Không cài 
 | `db` | Postgres 16 (cổng 5432) | `ot` |
 | `grafana` | Dashboard (cổng 3000, admin/admin) | `ot` |
 
-Hệ của mỗi dự án dựng bằng `docker compose up` **trong thư mục của dự án đó** (`du-an/PN-.../`). Compose ở gốc chỉ là môi trường làm việc chung. Lưu ý: `dev.ps1` chạy trong **PowerShell**; trong cmd thì gọi thẳng `docker compose ...`.
+Hệ của mỗi dự án dựng bằng `docker compose up` **trong thư mục của dự án đó** (Chặng 1: `du-an/he-thong/`). Compose ở gốc chỉ là môi trường làm việc chung. Lưu ý: `dev.ps1` chạy trong **PowerShell**; trong cmd thì gọi thẳng `docker compose ...`.
 
 ## Học theo dự án
 
-Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là một hệ hoàn chỉnh từ thiết bị lên giao diện, dự án sau nâng cấp dự án trước. Mỗi dự án có một thư mục trong `du-an/` với file `DAC-TA.md` — dự án chỉ xong khi đạt hết mục "Đặc tả nghiệm thu" trong đó. Cách học mỗi mốc: [docs/cach-hoc.md](docs/cach-hoc.md).
+Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là một hệ hoàn chỉnh từ thiết bị lên giao diện, dự án sau nâng cấp dự án trước. Mỗi dự án có một thư mục trong `du-an/`. Chặng 1 là **một dự án** `du-an/he-thong/` lớn dần qua sáu nấc; mỗi nấc chỉ xong khi đạt hết mục "Đặc tả nghiệm thu" trong file đặc tả của nấc, rồi gắn git tag. Cách học mỗi mốc: [docs/cach-hoc.md](docs/cach-hoc.md).
 
 | Chặng | Dự án | Sợi chỉ chung |
 |---|---|---|
@@ -58,9 +58,9 @@ Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là m�
 | 3 | S1–S3 | Một băng chuyền, ba lần nâng cấp |
 | 4 | F1–F2 **hoặc** M1–M2 | Đào sâu tới câu hỏi chưa ai trả lời |
 
-## Tiến độ Chặng 1 — 6 dự án, ~5.5–6 tháng
+## Tiến độ Chặng 1 — một hệ, sáu nấc, ~5.5–6 tháng
 
-Đánh dấu khi xong một dự án. Xong = đạt hết "Đặc tả nghiệm thu" trong `DAC-TA.md` của dự án, đã commit.
+Đánh dấu khi xong một nấc. Xong = đạt hết "Đặc tả nghiệm thu" trong đặc tả của nấc, đã commit và gắn tag (`v0.1`…`v0.5`, `v1.0.0`).
 
 - [x] **Bài 00–01** — Bức tranh tổng thể, Docker: vì sao container tồn tại *(làm theo cách cũ)*
 - [ ] **P1** — Trạm đo giả lập: Docker, Git, Python
@@ -70,5 +70,5 @@ Từ 2026-12-25, đơn vị làm việc là **dự án**: mỗi dự án là m�
 - [ ] **P5** — Mắt và não: OpenCV, YOLO
 - [ ] **P6** — Lên production: C++ nâng cao, hardening, CI
 
-Đặc tả từng dự án: `du-an/PN-.../DAC-TA.md`. Tổng quan: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md).
+Đặc tả từng nấc: [du-an/he-thong/dac-ta/](du-an/he-thong/dac-ta/). Code của hệ: [du-an/he-thong/](du-an/he-thong/). Tổng quan: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md).
 

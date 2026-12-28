@@ -82,7 +82,7 @@ Mục tiêu: tự dựng môi trường, nạp code qua CLI/VS Code, tránh IDE 
 
 ## 5. CHẶNG 1 — Xây combo lõi (thiết bị hiện có: ESP32-S3 + Pi)
 
-> **Bản chi tiết: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) — 6 dự án P1–P6, ~5.5–6 tháng.** Phần dưới đây chỉ là phác thảo gốc, giữ lại để nhớ ý định ban đầu.
+> **Bản chi tiết: [CHANG-1-BAN-DO.md](CHANG-1-BAN-DO.md) — một hệ, sáu nấc P1–P6, ~5.5–6 tháng.** Phần dưới đây chỉ là phác thảo gốc, giữ lại để nhớ ý định ban đầu.
 >
 > *Cách gọi tên: **CHẶNG** = giai đoạn lớn của sự nghiệp · **KHỐI** = nhóm bài trong một chặng · **BÀI** = đơn vị nhỏ nhất.*
 

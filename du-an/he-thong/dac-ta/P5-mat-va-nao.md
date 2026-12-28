@@ -1,7 +1,7 @@
 # P5 — Mắt và não
 
-> Chặng 1 · Dự án 5/6 · Mảng mới: **OpenCV, YOLO** · Ước lượng ~4–5 tuần
-> Đầu vào: hệ của P4 · Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+> Chặng 1 · Nấc 5/6 của hệ thống · Mảng mới: **OpenCV, YOLO** · Ước lượng ~4–5 tuần
+> Đầu vào: hệ ở nấc P4 (tag `v0.4`) · Cách làm mỗi mốc: [docs/cach-hoc.md](../../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
 
@@ -56,6 +56,6 @@ camera ──▶ Pi: OpenCV / YOLO ──▶ quyết định ──▶ đường
 - Pi nóng lên sau 30 phút — số đo có còn như 30 giây đầu không?
 - Model chết giữa chừng — dây chuyền làm gì?
 
-## Không làm ở dự án này
+## Không làm ở nấc này
 
 Tự train model, gán nhãn dữ liệu — để Q2 ở Chặng 2.

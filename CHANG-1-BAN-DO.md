@@ -1,4 +1,4 @@
-# CHẶNG 1 — Bản đồ: 6 dự án
+# CHẶNG 1 — Bản đồ: một hệ, sáu nấc
 
 > Bản thực thi của [lo-trinh-hoc-nhung-edge-ai.md](lo-trinh-hoc-nhung-edge-ai.md).
 > File kia là **la bàn** (tại sao đi hướng này). File này là **bản đồ** (làm gì, theo thứ tự nào, xong khi nào).
@@ -11,8 +11,9 @@
 | Cấp | Nghĩa |
 |---|---|
 | **CHẶNG** | Giai đoạn lớn của sự nghiệp. Chặng 1 = file này · Chặng 2–4 = `CHANG-N-BAN-DO.md` |
-| **DỰ ÁN** | Đơn vị làm việc. Một hệ hoàn chỉnh từ thiết bị lên giao diện. Mỗi dự án có một thư mục trong `du-an/` với file **`DAC-TA.md`** |
-| **MỐC** | Một bước trong dự án. Mỗi mốc chạy vòng lặp 7 bước của [docs/cach-hoc.md](docs/cach-hoc.md) và kết thúc bằng một commit |
+| **DỰ ÁN** | Một hệ hoàn chỉnh từ thiết bị lên giao diện, nằm trong một thư mục của `du-an/`. **Chặng 1 chỉ có một dự án: `du-an/he-thong/`** |
+| **NẤC** | Một lần nâng cấp của hệ: P1–P6. Mỗi nấc có một file đặc tả trong `du-an/he-thong/dac-ta/`, xong thì gắn git tag |
+| **MỐC** | Một bước trong nấc. Mỗi mốc chạy vòng lặp 7 bước của [docs/cach-hoc.md](docs/cach-hoc.md) và kết thúc bằng một commit |
 
 ---
 
@@ -20,24 +21,26 @@
 
 **Đổi ngày 2026-12-25.** Trước đây Chặng 1 là 64 bài tuần tự, mỗi bài có lý thuyết đọc trước. Đi tuần tự thì các mảng nằm rời nhau — C#, Blazor, WPF nằm một mình ở cuối, chỉ còn là học framework. Bản này bỏ hẳn chia bài: **lao vào dự án thực chiến, cần học gì thì học đúng lúc đó.** Đúng nguyên tắc 1 của la bàn: *học ở giao điểm, không học rời rạc*.
 
-**Kiểu xoắn ốc:** mỗi dự án là một hệ hoàn chỉnh. Dự án sau **nâng cấp 1–2 tầng** của dự án trước — luôn có một thứ chạy được trọn vẹn.
+**Kiểu xoắn ốc:** cả Chặng 1 là **một hệ**, lớn dần qua sáu nấc. Mỗi nấc **nâng cấp 1–2 tầng** của hệ — luôn có một thứ chạy được trọn vẹn.
+
+**Đổi ngày 2026-12-28:** trước đó sáu nấc là sáu dự án, mỗi cái một thư mục, dự án sau chép code dự án trước sang. Nhìn vậy thì rời rạc, mà thật ra nó vẫn luôn là một hệ. Giờ gom về một thư mục `du-an/he-thong/`; trạng thái lúc xong mỗi nấc giữ bằng git tag (`v0.1`…`v0.5`, `v1.0.0`) thay vì bằng thư mục riêng. Giống thực tế: hệ ngoài đời được nâng cấp trên cùng một repo.
 
 **Hai quy tắc:**
-1. **Mỗi dự án chỉ đưa vào 1–2 mảng mới.** Bốn thứ mới cùng lúc thì khi hỏng không biết hỏng ở đâu.
-2. **Dự án chỉ xong khi đạt hết mục "Đặc tả nghiệm thu" trong `DAC-TA.md`.** Danh sách đó gom những tiêu chí quan trọng nhất — kể cả phần chán mà cần (cứu lỗi Git, systemd, bảo mật) mà dự án tự nhiên dễ lướt qua.
+1. **Mỗi nấc chỉ đưa vào 1–2 mảng mới.** Bốn thứ mới cùng lúc thì khi hỏng không biết hỏng ở đâu.
+2. **Nấc chỉ xong khi đạt hết mục "Đặc tả nghiệm thu" trong file đặc tả của nấc.** Danh sách đó gom những tiêu chí quan trọng nhất — kể cả phần chán mà cần (cứu lỗi Git, systemd, bảo mật) mà làm tự nhiên dễ lướt qua. Đạt hết thì gắn tag.
 
 ---
 
-## Sáu dự án
+## Sáu nấc của hệ
 
-| # | Dự án | Mảng mới | Ước lượng | Đặc tả |
+| # | Nấc | Mảng mới | Ước lượng | Đặc tả |
 |---|---|---|---|---|
-| **P1** | **Trạm đo giả lập** — cảm biến giả, MQTT, lưu trữ, trang web, tất cả trong Docker | Docker, Git, Python | ~2–3 tuần | [DAC-TA](du-an/P1-tram-do-gia-lap/DAC-TA.md) |
-| **P2** | **Lên phần cứng thật** — cảm biến I2C thật trên Pi, tự phục hồi, bản C++ | C++, Pi, Linux nhúng | ~4–5 tuần | [DAC-TA](du-an/P2-len-phan-cung-that/DAC-TA.md) |
-| **P3** | **Thêm nút ESP32** — ESP32 qua MQTT/Modbus tới gateway, Postgres, Grafana, OPC UA | ESP32, FreeRTOS, MQTT, Modbus | ~4–5 tuần | [DAC-TA](du-an/P3-nut-esp32/DAC-TA.md) |
-| **P4** | **HMI điều khiển** — WPF và Blazor chung core library, bật tắt relay trên ESP32 | C#, Blazor, WPF | ~4 tuần | [DAC-TA](du-an/P4-hmi-dieu-khien/DAC-TA.md) |
-| **P5** | **Mắt và não** — camera phát hiện lỗi, ra lệnh ESP32 gạt, kết quả lên HMI | OpenCV, YOLO | ~4–5 tuần | [DAC-TA](du-an/P5-mat-va-nao/DAC-TA.md) |
-| **P6** | **Lên production** — C++ phần nóng, hardening, bảo mật, CI, 72 giờ chạy liên tục | C++ nâng cao, hardening, CI | ~3 tuần | [DAC-TA](du-an/P6-len-production/DAC-TA.md) |
+| **P1** | **Trạm đo giả lập** — cảm biến giả, MQTT, lưu trữ, trang web, tất cả trong Docker | Docker, Git, Python | ~2–3 tuần | [DAC-TA](du-an/he-thong/dac-ta/P1-tram-do-gia-lap.md) |
+| **P2** | **Lên phần cứng thật** — cảm biến I2C thật trên Pi, tự phục hồi, bản C++ | C++, Pi, Linux nhúng | ~4–5 tuần | [DAC-TA](du-an/he-thong/dac-ta/P2-len-phan-cung-that.md) |
+| **P3** | **Thêm nút ESP32** — ESP32 qua MQTT/Modbus tới gateway, Postgres, Grafana, OPC UA | ESP32, FreeRTOS, MQTT, Modbus | ~4–5 tuần | [DAC-TA](du-an/he-thong/dac-ta/P3-nut-esp32.md) |
+| **P4** | **HMI điều khiển** — WPF và Blazor chung core library, bật tắt relay trên ESP32 | C#, Blazor, WPF | ~4 tuần | [DAC-TA](du-an/he-thong/dac-ta/P4-hmi-dieu-khien.md) |
+| **P5** | **Mắt và não** — camera phát hiện lỗi, ra lệnh ESP32 gạt, kết quả lên HMI | OpenCV, YOLO | ~4–5 tuần | [DAC-TA](du-an/he-thong/dac-ta/P5-mat-va-nao.md) |
+| **P6** | **Lên production** — C++ phần nóng, hardening, bảo mật, CI, 72 giờ chạy liên tục | C++ nâng cao, hardening, CI | ~3 tuần | [DAC-TA](du-an/he-thong/dac-ta/P6-len-production.md) |
 
 **HMI (P4) đứng trước vision (P5)** có chủ ý: có chiều điều khiển — bấm nút, relay đóng — chạy ổn trước, tới P5 AI chỉ việc cắm vào.
 
@@ -50,18 +53,18 @@
 ```
 new_world/
 ├── docker/              # môi trường làm việc chung: Dockerfile Python + C++
-├── docker-compose.yml   # chỉ dựng shell py, cpp để làm việc — không phải hệ của dự án nào
+├── docker-compose.yml   # chỉ dựng shell py, cpp để làm việc — không phải hệ
 ├── dev.ps1              # cửa vào trên Windows (chạy trong PowerShell, không phải cmd)
 ├── Makefile             # bản tương đương khi ở Git Bash / WSL / trên Pi
-├── du-an/PN-ten-du-an/  # mỗi dự án một thư mục
-│   ├── DAC-TA.md        #   đặc tả: hệ cần dựng, mốc, tiêu chí nghiệm thu
+├── du-an/he-thong/      # MỘT thư mục cho toàn bộ hệ Chặng 1 (xem README trong đó)
+│   ├── dac-ta/          #   đặc tả sáu nấc P1–P6: hệ cần dựng, mốc, tiêu chí nghiệm thu
 │   ├── NHAT-KY.md       #   BẠN viết — vài dòng mỗi mốc
-│   ├── mau/             #   code Claude làm mẫu
-│   └── ...              #   code, Dockerfile, docker-compose.yml, dữ liệu, ghi chú của dự án
+│   ├── mau/             #   code Claude làm mẫu, chia theo phần (p1-phan-1/…)
+│   └── ...              #   code, Dockerfile, docker-compose.yml, dữ liệu của hệ
 └── docs/                # cách học, từ vựng, điện tử tối thiểu, tài liệu bạn tự viết
 ```
 
-**Quy tắc thư mục (2026-12-26):** mọi file và thư mục thuộc dự án nào thì **tạo và gói gọn trong `du-an/PN-.../` của dự án đó** — kể cả Dockerfile, `docker-compose.yml`, file cấu hình, dữ liệu, script. Không rải ra gốc repo. Mỗi dự án tự dựng được hệ của nó bằng lệnh chạy **trong chính thư mục dự án**. Dự án sau cần lại thứ của dự án trước thì **chép sang và nâng cấp**, không trỏ ngược sang thư mục cũ — để dự án cũ luôn còn nguyên trạng thái lúc xong.
+**Quy tắc thư mục (2026-12-26, sửa 2026-12-28):** mọi file và thư mục thuộc dự án nào thì **tạo và gói gọn trong thư mục của dự án đó** — kể cả Dockerfile, `docker-compose.yml`, file cấu hình, dữ liệu, script. Không rải ra gốc repo. Hệ dựng được bằng lệnh chạy **trong chính thư mục dự án**. Ở Chặng 1, cả sáu nấc là một dự án `du-an/he-thong/`: nấc sau **sửa thẳng vào code đang có**, không chép sang thư mục mới; trạng thái lúc xong mỗi nấc giữ bằng git tag.
 
 ---
 
@@ -89,7 +92,7 @@ new_world/
 
 **Bạn thành:** một kỹ sư phần mềm nhiều kinh nghiệm, **chạm được thiết bị, ghép được AI vào hệ thống thật, viết được ứng dụng có giao diện, và hiểu sản xuất.** Xét riêng từng trục thì không đứng đầu trục nào. Xét cả bốn trục cùng lúc thì rất ít người ở Việt Nam đứng được.
 
-**Và nhớ:** 6 dự án cho bạn **năng lực**, không cho bạn **kinh nghiệm**. Thứ chúng không bù được — khách đổi yêu cầu, thiết bị đời 2009 không tài liệu, hệ thống cũ của người khác, sự cố 3 giờ sáng — chỉ có việc thật mới cho. Vì vậy **từ P3 trở đi, bắt đầu nhận một job freelance nhỏ, dù rẻ**, chạy song song. Đừng để nó thành "việc làm sau khi học xong".
+**Và nhớ:** sáu nấc cho bạn **năng lực**, không cho bạn **kinh nghiệm**. Thứ chúng không bù được — khách đổi yêu cầu, thiết bị đời 2009 không tài liệu, hệ thống cũ của người khác, sự cố 3 giờ sáng — chỉ có việc thật mới cho. Vì vậy **từ P3 trở đi, bắt đầu nhận một job freelance nhỏ, dù rẻ**, chạy song song. Đừng để nó thành "việc làm sau khi học xong".
 
 ---
 

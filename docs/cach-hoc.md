@@ -23,9 +23,9 @@ Ranh giới nằm ở chỗ **hiểu và kiểm soát được**: phần nào b�
 
 ## Đơn vị học: dự án, không phải bài
 
-Một **dự án** là một hệ hoàn chỉnh từ thiết bị lên giao diện. Dự án sau nâng cấp dự án trước (kiểu xoắn ốc). Danh sách dự án từng chặng ở `CHANG-N-BAN-DO.md`; mỗi dự án có thư mục `du-an/PN-.../` với file `DAC-TA.md`. **Mọi file của dự án nằm gọn trong thư mục đó** (xem quy tắc thư mục ở CHANG-1-BAN-DO.md).
+Một **dự án** là một hệ hoàn chỉnh từ thiết bị lên giao diện. Danh sách dự án từng chặng ở `CHANG-N-BAN-DO.md`. **Mọi file của dự án nằm gọn trong thư mục của nó** (xem quy tắc thư mục ở CHANG-1-BAN-DO.md). Chặng 1 là **một dự án** `du-an/he-thong/`, lớn dần qua sáu **nấc** P1–P6 (kiểu xoắn ốc); đặc tả từng nấc ở `du-an/he-thong/dac-ta/`, xong nấc thì gắn git tag.
 
-- Một dự án **chỉ xong khi đạt hết mục "Đặc tả nghiệm thu"** trong `DAC-TA.md`.
+- Một dự án **chỉ xong khi đạt hết mục "Đặc tả nghiệm thu"** trong file đặc tả (Chặng 1: đặc tả của từng nấc).
 - Mỗi dự án chia thành vài **mốc**. Vòng lặp dưới đây chạy cho từng mốc.
 - **Không có lý thuyết đọc trước.** Cần học gì thì học đúng lúc dự án đòi — từ bản làm mẫu, tài liệu chính thức, và câu hỏi của bạn.
 
@@ -41,7 +41,7 @@ Kể cả đoán sai — **nhất là khi đoán sai**. Khoảng cách giữa c�
 
 ### Bước 2 — Claude làm mẫu
 
-Code thật, **chạy thật**, giải thích từng dòng: dòng này làm gì, bỏ đi thì hỏng thế nào. Bản mẫu nằm trong thư mục riêng (`du-an/PN-.../mau/`), tách khỏi phần bạn tự làm.
+Code thật, **chạy thật**, giải thích từng dòng: dòng này làm gì, bỏ đi thì hỏng thế nào. Bản mẫu nằm trong thư mục riêng (`du-an/he-thong/mau/`, chia theo phần), tách khỏi phần bạn tự làm.
 
 ### Bước 3 — Hỏi qua hỏi lại
 
@@ -78,7 +78,7 @@ Ba mươi phút phá hoại dạy nhiều hơn ba giờ làm cho nó chạy. Và
 
 ### Bước 7 — Đóng sổ
 
-Nhật ký **3–5 dòng** cho mốc, ghi vào `du-an/PN-.../NHAT-KY.md`: đoán gì, thật ra thế nào, số đo thật, câu còn chưa trả lời được, và **phần nào tự viết lại, phần nào chỉ đọc hiểu**. Rồi **bạn tự commit**.
+Nhật ký **3–5 dòng** cho mốc, ghi vào `NHAT-KY.md` trong thư mục dự án (Chặng 1: `du-an/he-thong/NHAT-KY.md`): đoán gì, thật ra thế nào, số đo thật, câu còn chưa trả lời được, và **phần nào tự viết lại, phần nào chỉ đọc hiểu**. Rồi **bạn tự commit**.
 
 **Quy tắc:** bạn tự quyết mốc đã xong hay chưa. Thứ duy nhất bắt buộc là **nhật ký và commit** — không commit = chưa xong. Thước đo cuối cùng vẫn là mục "Đặc tả nghiệm thu" của dự án: tới đó, mọi ô phải tích được bằng việc đã làm thật.
 

@@ -1,7 +1,7 @@
 # Từ vựng ba thứ tiếng — Việt · English · 日本語
 
 > **Kỷ luật xuyên suốt cả lộ trình.** Mỗi mốc, khi gặp khái niệm mới, ghi nó vào đây bằng ba thứ tiếng.
-> Chi phí vài phút mỗi mốc. Sau 6 dự án của Chặng 1 bạn có một cuốn từ điển kỹ thuật của riêng mình.
+> Chi phí vài phút mỗi mốc. Sau sáu nấc của Chặng 1 bạn có một cuốn từ điển kỹ thuật của riêng mình.
 
 ---
 

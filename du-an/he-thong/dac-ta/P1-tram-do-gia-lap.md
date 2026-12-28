@@ -1,7 +1,7 @@
 # P1 — Trạm đo giả lập
 
-> Chặng 1 · Dự án 1/6 · Mảng mới: **Docker, Git, Python** · Ước lượng ~2–3 tuần
-> Cách làm mỗi mốc: [docs/cach-hoc.md](../../docs/cach-hoc.md)
+> Chặng 1 · Nấc 1/6 của hệ thống · Mảng mới: **Docker, Git, Python** · Ước lượng ~2–3 tuần
+> Cách làm mỗi mốc: [docs/cach-hoc.md](../../../docs/cach-hoc.md)
 
 ## Hệ cần dựng
 
@@ -49,6 +49,6 @@ Mỗi phần **kết thúc bằng một hệ chạy được, lớn hơn phần 
 - Tắt Mosquitto 1 phút rồi bật lại — cảm biến giả có tự nối lại không?
 - Gửi message rác vào topic — service ghi có chết không?
 
-## Không làm ở dự án này
+## Không làm ở nấc này
 
 Image production (multi-stage, non-root) — để P5 và P6. Lý thuyết MQTT (QoS, LWT) — để P3.
