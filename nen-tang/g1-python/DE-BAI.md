@@ -114,6 +114,6 @@ Viết class `CamBien`:
 - [ ] Làm hết 8 bài, kết quả khớp [DAP-SO.md](DAP-SO.md).
 - [ ] **Bài kiểm tra trang trắng:** xóa (hoặc không nhìn) bài 8, viết lại từ đầu trong **45 phút**, không AI, không nhìn code cũ.
 - [ ] Trả lời được các câu "Tự hỏi" bằng lời của mình.
-- [ ] Bài làm đã tự commit. (Nhật ký ở [../NHAT-KY.md](../NHAT-KY.md) do Claude ghi sau mỗi lần chấm.)
+- [ ] Bài làm đã được commit. (Claude commit sau mỗi lần chấm; nhật ký ở [../NHAT-KY.md](../NHAT-KY.md) do Claude ghi sau mỗi lần chấm.)
 
 Làm xong bài nào thì gửi Claude xem nếu muốn. Claude chỉ chỉ ra chỗ sai, không viết lại thay.

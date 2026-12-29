@@ -35,7 +35,7 @@ Lỗ hổng là **không tự gõ được**, nên đọc bản mẫu không l�
 3. **Làm xong mới đưa Claude xem.** Claude chỉ ra chỗ sai và chỗ viết chưa gọn, không viết lại thay.
 4. Claude làm mẫu **chỉ khi bạn xin**, và chỉ mẫu ngắn để thấy hình hài.
 5. **Đều đặn hơn dồn cục:** 1–2 giờ mỗi ngày tốt hơn 8 giờ một buổi.
-6. **Nhật ký** `NHAT-KY.md` trong thư mục này: **Claude ghi** sau mỗi lần chấm (bạn chọn vậy, 2026-12-29). Bạn tự commit bài làm của mình.
+6. **Nhật ký** `NHAT-KY.md` trong thư mục này: **Claude ghi** sau mỗi lần chấm (bạn chọn vậy, 2026-12-29). Claude cũng commit luôn bài làm sau khi chấm xong.
 
 **Một giai đoạn xong khi:** làm lại được bài tập chính của giai đoạn đó **từ trang trắng**, không AI, và giải thích được từng dòng mình viết.
 
