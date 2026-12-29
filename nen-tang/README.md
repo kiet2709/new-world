@@ -35,7 +35,7 @@ Lỗ hổng là **không tự gõ được**, nên đọc bản mẫu không l�
 3. **Làm xong mới đưa Claude xem.** Claude chỉ ra chỗ sai và chỗ viết chưa gọn, không viết lại thay.
 4. Claude làm mẫu **chỉ khi bạn xin**, và chỉ mẫu ngắn để thấy hình hài.
 5. **Đều đặn hơn dồn cục:** 1–2 giờ mỗi ngày tốt hơn 8 giờ một buổi.
-6. Mỗi buổi ghi **2–3 dòng nhật ký** vào `NHAT-KY.md` trong thư mục này: làm gì, kẹt ở đâu, hiểu ra điều gì. Rồi tự commit.
+6. **Nhật ký** `NHAT-KY.md` trong thư mục này: **Claude ghi** sau mỗi lần chấm (bạn chọn vậy, 2026-12-29). Bạn tự commit bài làm của mình.
 
 **Một giai đoạn xong khi:** làm lại được bài tập chính của giai đoạn đó **từ trang trắng**, không AI, và giải thích được từng dòng mình viết.
 
@@ -44,7 +44,7 @@ Lỗ hổng là **không tự gõ được**, nên đọc bản mẫu không l�
 ```
 nen-tang/
 ├── README.md         # file này
-├── NHAT-KY.md        # BẠN viết
+├── NHAT-KY.md        # Claude ghi sau mỗi lần chấm
 ├── g1-python/        # DE-BAI.md (đề), DAP-SO.md (đáp số, không có code), du-lieu/ (dữ liệu mẫu), bài làm của bạn
 ├── g2-numpy/         # các giai đoạn sau: Claude tạo đề khi bạn bắt đầu giai đoạn đó
 ├── ...
