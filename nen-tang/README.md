@@ -45,10 +45,10 @@ Lỗ hổng là **không tự gõ được**, nên đọc bản mẫu không l�
 nen-tang/
 ├── README.md         # file này
 ├── NHAT-KY.md        # BẠN viết
-├── g1-python/        # bài làm của từng giai đoạn, tạo khi bắt đầu giai đoạn đó
-├── g2-numpy/
+├── g1-python/        # DE-BAI.md (đề), DAP-SO.md (đáp số, không có code), du-lieu/ (dữ liệu mẫu), bài làm của bạn
+├── g2-numpy/         # các giai đoạn sau: Claude tạo đề khi bạn bắt đầu giai đoạn đó
 ├── ...
-└── du-lieu/          # dataset tải về (không đưa lên git)
+└── du-lieu/          # dataset lớn tải về như MNIST, MVTec (không đưa lên git)
 ```
 
 Mọi thứ của chặng này nằm gọn trong `nen-tang/`. Môi trường Python riêng: `python -m venv .venv` ngay trong thư mục này (`.venv/` đã được gitignore).
