@@ -1,0 +1,58 @@
+# Trọn hệ P1, dựng bằng một lệnh, chạy trong thư mục này:
+#   docker compose up -d --build
+name: p1-mau
+
+services:
+  # Bưu điện MQTT: nhận message từ cảm biến, chuyển cho ai đang nghe
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      # Healthy = broker trả lời được một lần subscribe. $$ là để compose hiểu là ký tự $ thật.
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/broker/uptime", "-C", "1", "-W", "3"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Cùng một image, hai cảm biến khác nhau chỉ nhờ biến môi trường
+  cam-bien-1:
+    build: ./cam-bien
+    environment:
+      SENSOR_ID: temp-01
+      INTERVAL: "1.0"
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cam-bien-2:
+    build: ./cam-bien
+    environment:
+      SENSOR_ID: temp-02
+      INTERVAL: "2.0"
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ghi-du-lieu:
+    build: ./ghi-du-lieu
+    volumes:
+      - du-lieu:/data          # volume có tên: sống sót qua `docker compose down`
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports:
+      - "8080:8080"            # máy bạn:container. Mở http://localhost:8080
+    volumes:
+      - du-lieu:/data:ro       # cùng volume, nhưng chỉ ĐỌC: web không thể làm hỏng dữ liệu
+    restart: unless-stopped
+
+volumes:
+  du-lieu:

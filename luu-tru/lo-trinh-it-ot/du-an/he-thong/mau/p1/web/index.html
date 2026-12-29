@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1 — Trạm đo giả lập</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #f6f7f9; color: #1d2330; }
+  h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+  .meta { color: #667; font-size: .9rem; margin-bottom: 1.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+  .card { background: #fff; border-radius: 10px; padding: 1rem 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .name { font-weight: 600; }
+  .value { font-size: 2.4rem; font-weight: 700; margin: .25rem 0; }
+  .value.warn { color: #c0392b; }
+  .small { color: #667; font-size: .85rem; }
+  svg { width: 100%; height: 90px; display: block; margin-top: .5rem; }
+  .stale { color: #c0392b; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Trạm đo giả lập</h1>
+<div class="meta" id="meta">đang tải…</div>
+<div class="grid" id="grid"></div>
+
+<script>
+// Trang không tự giữ dữ liệu: cứ 2 giây hỏi API một lần rồi vẽ lại.
+async function tai() {
+  try {
+    const res = await fetch("/api/moi-nhat?n=120");
+    const data = await res.json();
+    ve(data);
+  } catch (e) {
+    document.getElementById("meta").innerHTML = '<span class="stale">không gọi được API: ' + e + '</span>';
+  }
+}
+
+function ve(data) {
+  const ten = Object.keys(data.cam_bien);
+  document.getElementById("meta").textContent =
+    "Tổng " + data.tong_ban_ghi + " bản ghi trong file · " + ten.length + " cảm biến · cập nhật " +
+    new Date().toLocaleTimeString();
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  for (const s of ten) {
+    const rows = data.cam_bien[s];
+    const last = rows[rows.length - 1];
+    const vals = rows.map(r => r.temp_c);
+    const tuoi = (Date.now() - Date.parse(last.ts)) / 1000;   // số đo cuối cách đây bao lâu
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="name">' + s + '</div>' +
+      '<div class="value' + (Math.abs(last.temp_c - 25) > 4 ? ' warn' : '') + '">' + last.temp_c.toFixed(2) + ' °C</div>' +
+      '<div class="small">min ' + Math.min(...vals).toFixed(2) + ' · max ' + Math.max(...vals).toFixed(2) +
+      ' · ' + rows.length + ' số đo gần nhất</div>' +
+      '<div class="small' + (tuoi > 5 ? ' stale' : '') + '">số đo cuối: ' + tuoi.toFixed(0) + ' giây trước' +
+      (tuoi > 5 ? ' — cảm biến hoặc đường truyền có vấn đề?' : '') + '</div>' +
+      duong(vals);
+    grid.appendChild(card);
+  }
+}
+
+// Vẽ đường biểu diễn bằng SVG thuần, không cần thư viện biểu đồ
+function duong(vals) {
+  if (vals.length < 2) return "";
+  const w = 300, h = 90, lo = Math.min(...vals) - 0.5, hi = Math.max(...vals) + 0.5;
+  const pts = vals.map((v, i) =>
+    (i / (vals.length - 1) * w).toFixed(1) + "," + (h - (v - lo) / (hi - lo) * h).toFixed(1)).join(" ");
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' +
+         '<polyline fill="none" stroke="#2f6fde" stroke-width="1.5" points="' + pts + '"/></svg>';
+}
+
+tai();
+setInterval(tai, 2000);
+</script>
+</body>
+</html>

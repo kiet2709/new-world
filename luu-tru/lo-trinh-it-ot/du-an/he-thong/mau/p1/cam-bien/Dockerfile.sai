@@ -1,0 +1,8 @@
+# BẢN XẾP SAI — chỉ để so sánh. Copy tất cả trước, rồi mới cài thư viện.
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+ENV MQTT_HOST=mosquitto
+CMD ["python", "cam_bien.py"]

@@ -1,0 +1,2 @@
+# Ghi phiên bản cố định: build hôm nay hay năm sau đều ra cùng một thứ
+paho-mqtt==2.1.0
