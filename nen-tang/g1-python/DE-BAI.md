@@ -29,8 +29,15 @@ nhiet_do = [24.0, 26.16, 25.3, 31.2, 19.8, 25.0]
 do = [("temp-01", 24.0), ("temp-02", 26.1), ("temp-01", 25.2), ("temp-03", 22.0), ("temp-02", 27.3)]
 ```
 
-1. Gom thành một dict `{tên cảm biến: [các giá trị]}`. Làm hai cách: kiểm tra `if key in d` và dùng `d.setdefault(...)`.
-2. In mỗi cảm biến: số lần đo và trung bình, **sắp xếp theo tên**.
+1. Gom list trên thành một dict, mỗi cảm biến giữ list các giá trị của nó. Kết quả cần ra:
+   ```python
+   {"temp-01": [24.0, 25.2], "temp-02": [26.1, 27.3], "temp-03": [22.0]}
+   ```
+   **Tạo dict này bằng hai cách khác nhau** (hai dict riêng, cùng kết quả):
+   - **Cách 1:** trước khi thêm giá trị, tự kiểm tra `if ten in d`. Chưa có key thì tạo list rỗng cho nó trước.
+   - **Cách 2:** dùng `d.setdefault(...)` để làm việc đó trong một lần gọi.
+2. Kiểm tra trong code rằng hai dict bằng nhau.
+3. Dùng một trong hai dict, in mỗi cảm biến: số lần đo và trung bình, **sắp xếp theo tên**.
 
 ## Bài 3 — hàm
 
