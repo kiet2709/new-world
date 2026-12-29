@@ -14,8 +14,11 @@ Dữ liệu dùng chung: [du-lieu/do-cam-bien.csv](du-lieu/do-cam-bien.csv). Đ�
 nhiet_do = [24.0, 26.16, 25.3, 31.2, 19.8, 25.0]
 ```
 
-1. Tính trung bình, nhỏ nhất, lớn nhất **chỉ bằng vòng `for`**, không dùng `sum`, `min`, `max`, `len`.
-2. Tính lại bằng `sum`, `min`, `max`, `len`. Kiểm tra hai cách ra cùng kết quả.
+1. Tính **ba con số riêng biệt** từ list trên, **chỉ bằng vòng `for`**, không dùng `sum`, `min`, `max`, `len`:
+   - **trung bình**: tổng chia số lượng
+   - **giá trị nhỏ nhất** (min): số nhỏ nhất có trong list
+   - **giá trị lớn nhất** (max): số lớn nhất có trong list
+2. Tính lại cả ba con số bằng `sum`, `len`, `min`, `max`. Kiểm tra trong code (không phải bằng mắt) rằng hai cách ra cùng kết quả.
 3. In trung bình làm tròn 2 chữ số bằng f-string: `f"{x:.2f}"`.
 
 **Tự hỏi:** nếu `nhiet_do` rỗng thì cách 1 và cách 2 hỏng ở đâu, báo lỗi gì?
