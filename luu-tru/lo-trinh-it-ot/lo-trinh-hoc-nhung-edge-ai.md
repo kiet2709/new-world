@@ -20,7 +20,7 @@
 >
 > Căn cước **không đổi, chỉ được gọi tên rõ hơn**: người bắc cầu IT↔OT có **chuyên môn sâu là efficient AI cho edge công nghiệp** — phát hiện bất thường từ 2D lên 3D, TinyML trên vi điều khiển, multi-view geometry. Lộ trình phần cứng không phải đổi hướng; nó là **nền vật lý cho đúng chuyên môn đã có**: thí nghiệm chạy trên dây chuyền thật thay vì chỉ trên dataset tải về.
 >
-> Chi tiết và mốc thời gian: **[NHANH-NGHIEN-CUU.md](NHANH-NGHIEN-CUU.md)**. Nhánh đó chạy song song với các chặng, và thắng khi tranh giờ.
+> Chi tiết và mốc thời gian: **[NHANH-NGHIEN-CUU.md](../../NHANH-NGHIEN-CUU.md)**. Nhánh đó chạy song song với các chặng, và thắng khi tranh giờ.
 
 ---
 

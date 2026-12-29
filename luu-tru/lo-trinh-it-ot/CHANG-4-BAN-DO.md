@@ -197,6 +197,6 @@ Cộng dồn từ hôm nay: **~48 tháng**, tức khoảng bốn năm (tính l�
 
 ## Kỷ luật xuyên suốt: từ vựng ba thứ tiếng
 
-Từ Chặng 1 tới hết, mỗi mốc ghi thuật ngữ mới vào [docs/tu-vung.md](docs/tu-vung.md) bằng **Việt · English · 日本語**.
+Từ Chặng 1 tới hết, mỗi mốc ghi thuật ngữ mới vào [docs/tu-vung.md](../../docs/tu-vung.md) bằng **Việt · English · 日本語**.
 
 Chi phí ~10 phút/bài, và nó compound: tới Chặng 4 bạn có một cuốn từ điển kỹ thuật ba thứ tiếng của riêng mình — thứ mà đọc paper, đọc datasheet Nhật, và phỏng vấn đều dùng tới.

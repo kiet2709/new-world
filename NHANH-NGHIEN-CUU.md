@@ -1,7 +1,7 @@
 # Nhánh nghiên cứu và hành trang ra nước ngoài
 
-> Thêm ngày 2026-12-26. Nhánh này **chạy song song** với các chặng, không thay chúng.
-> Khi nhánh này và bản đồ chặng tranh giờ với nhau: **nhánh này thắng**, vì nó gắn với mốc thời gian thật (hạn nộp hồ sơ).
+> Thêm ngày 2026-12-26. **Sửa 2026-12-29:** lộ trình IT/OT đã đóng gói vào [luu-tru/lo-trinh-it-ot/](luu-tru/lo-trinh-it-ot/). Giờ đây là mục tiêu chính.
+> Việc đang làm trước N0 là [nen-tang/](nen-tang/): lấp nền tảng tự code Python và ML.
 
 ---
 
@@ -27,13 +27,13 @@ Hành trang đã có: sắp xong thạc sĩ khoa học máy tính · bài báo �
 
 ## Các mốc
 
-Cách làm mỗi mốc vẫn theo [docs/cach-hoc.md](docs/cach-hoc.md). **Mọi thí nghiệm chạy trên chính hệ của lộ trình** (camera, Pi, ESP32, băng chuyền) — không làm hai thứ riêng.
+**N0 bắt đầu sau khi xong [nen-tang/](nen-tang/)** (G1–G6), và làm theo cùng quy tắc ở đó: tự gõ, không AI. Thí nghiệm chạy trên PC trước (GPU miễn phí của Colab/Kaggle khi cần), lên Pi hoặc Jetson ở N2.
 
 | | Nội dung | Ra cái gì | Ước lượng |
 |---|---|---|---|
 | **N0** | **Tái lập bài đã đăng, không vibe code.** Tập trung vào **cơ chế**: vì sao model trò phát hiện được bất thường, điểm bất thường tính từ đâu, vì sao cần edge loss, khi nào model tái tạo "tái tạo luôn cả lỗi". **Ablation:** bỏ từng thành phần loss, đo lại | Trả lời được mọi câu hỏi sâu về bài của chính mình | ~3–4 tuần |
 | **N1** | **Chuẩn hoá hướng cho vật nhỏ, hướng ngẫu nhiên** (screw và vài lớp khác của MVTec AD). Thí nghiệm nghiêm túc, có baseline, có số liệu | Nội dung cho bài báo mới | ~6–8 tuần |
-| **N2** | **Phát hiện bất thường trên MCU** (trục A + B): đưa model nhỏ nhất của N1 xuống ESP32-S3 hoặc STM32, đo trên camera và băng chuyền thật. So Pi vs MCU | Thử nghiệm trên hệ thật — thứ phần lớn bài cùng mảng không có | ~6–8 tuần |
+| **N2** | **Phát hiện bất thường trên MCU** (trục A + B): đưa model nhỏ nhất của N1 xuống ESP32-S3 hoặc STM32, đo trên camera thật. So Pi/Jetson với MCU | Thử nghiệm trên hệ thật — thứ phần lớn bài cùng mảng không có | ~6–8 tuần |
 | **N3** | **3D giá rẻ** (trục C): toán (SVD, hình học xạ ảnh, epipolar, đạc tam giác) → dựng point cloud từ nhiều ảnh → thử phát hiện bất thường 3D trên dữ liệu tự dựng và trên bộ dữ liệu 3D công khai | Hướng đề tài tiến sĩ | ~8–10 tuần |
 | **N4** | **Hồ sơ:** research statement · CV nghiên cứu · chọn 15–25 nơi (tiến sĩ và việc làm) · đọc bài của giáo sư, viết email · nộp | Hồ sơ đã nộp | liên tục từ tháng 6 |
 
@@ -54,11 +54,11 @@ N0 **phải xong trước khi viết email cho giáo sư nào** — để khi b�
 
 | Tháng | Việc chính |
 |---|---|
-| **0–6** | Tiếng Anh mỗi ngày · N0 · Chặng 1 từ P1 tới P3 · chọn nước, đọc bài của 10–15 giáo sư |
-| **6–12** | N1 → N2 · thi IELTS · research statement · bắt đầu viết email · Chặng 1 P5 (camera chính là giàn thí nghiệm của N2) |
-| **12–18** | N3 · nộp hồ sơ, phỏng vấn · song song nộp đơn việc làm bằng portfolio Chặng 1 · cửa nào mở trước thì đi |
+| **0–6** | Ngoại ngữ mỗi ngày · nền tảng G1–G6 · N0 · C++ triển khai (ONNX Runtime, INT8) · chọn nước, đọc bài của 10–15 giáo sư |
+| **6–12** | N1 → N2 · thi IELTS · research statement · bắt đầu viết email · C nhúng và TinyML cho N2 |
+| **12–18** | N3 · nộp hồ sơ, phỏng vấn · song song nộp đơn việc làm bằng portfolio (N0–N2) · cửa nào mở trước thì đi |
 
-**Phần còn lại của lộ trình** (Chặng 2: server, SCADA, PLC, bản vẽ, cloud) không bỏ — làm khi còn giờ, hoặc làm tiếp sau khi đã sang. Chặng 3 S2 (TinyML) và phần 3D của khối V **đã được kéo lên** thành N2 và N3.
+**Lộ trình IT/OT cũ** (Docker, MQTT, ESP32, HMI, SCADA, server, cloud) nằm trong [luu-tru/lo-trinh-it-ot/](luu-tru/lo-trinh-it-ot/). Lấy lại từng phần khi cần, ví dụ Docker khi triển khai, ESP32 khi làm N2.
 
 ---
 

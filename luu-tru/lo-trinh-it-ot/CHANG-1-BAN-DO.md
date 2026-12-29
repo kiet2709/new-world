@@ -80,7 +80,7 @@ new_world/
 
 **4. Mọi kết luận về hiệu năng phải có SỐ.** Không viết "C++ nhanh hơn". Viết "C++ 0.8ms/lần đọc vs Python 4.2ms, RAM 2MB vs 31MB, trên Pi 4, 10000 lần lặp".
 
-**5. Thuật ngữ mới ghi vào [docs/tu-vung.md](docs/tu-vung.md) — Việt · English · 日本語.** Học tên gọi *ngay lúc vừa hiểu khái niệm* rẻ hơn học ngôn ngữ tách rời rất nhiều.
+**5. Thuật ngữ mới ghi vào [docs/tu-vung.md](../../docs/tu-vung.md) — Việt · English · 日本語.** Học tên gọi *ngay lúc vừa hiểu khái niệm* rẻ hơn học ngôn ngữ tách rời rất nhiều.
 
 ---
 

@@ -45,3 +45,6 @@ sensor_log.csv
 # Viec rieng, khong day len repo public
 # (paper chua dang, du lieu cong ty, ghi chu ca nhan)
 private/
+
+# Dataset tai ve cho chang nen tang (nang, khong day len git)
+nen-tang/du-lieu/
