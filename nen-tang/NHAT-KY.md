@@ -32,4 +32,5 @@ Claude ghi sau mỗi lần chấm bài (theo yêu cầu của bạn, 2026-12-29)
   - `setdefault(key, [])` trả về chính list nằm trong dict, nên `.append` nối thẳng vào được. `defaultdict(list)` giống `operator[]` của `std::map`.
   - `sorted(d)` trả về list key đã xếp, không cần tạo dict mới.
 - **Bối cảnh:** xuất thân C++ → Java → PHP, chưa từng viết Python. Lỗ hổng là kiểu viết của Python, không phải tư duy lập trình.
-- **Để ý lần sau:** dùng `assert` thay cho `if ...: print("Bằng nhau")` (đã nhắc ở bài 1 và bài 2). Code cũ đã comment thì xóa đi, git đã giữ lịch sử.
+- **Thêm sau đó:** học `assert` (giống `assert()` của `<cassert>` trong C++, bị tắt khi chạy `python -O`, nên không dùng để kiểm tra dữ liệu từ ngoài vào). Đã thay vào bài 2, cố tình làm sai để thấy `AssertionError`, và học đọc traceback từ dưới lên.
+- **Để ý lần sau:** code cũ đã comment thì xóa đi, git đã giữ lịch sử.
